@@ -254,9 +254,9 @@ body:not(.fp-has-nav) { padding-top: env(safe-area-inset-top); }
   }
 }
 
-html { min-height: 100%; }
+html { height: 100%; }
 
-.fp-has-nav { min-height: 100vh; min-height: 100dvh; }
+.fp-has-nav { min-height: 100%; }
 
 @media (max-width: 991.98px) {
   .fp-has-nav {
