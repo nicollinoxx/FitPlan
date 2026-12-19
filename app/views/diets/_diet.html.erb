@@ -21,8 +21,6 @@
     <div class="fp-diet-description px-3 mb-3 text-body-secondary"><%= diet.description %></div>
   <% end %>
 
-  <%= render 'diets/analyze', percentage: diet.percentage_of_calories unless diet.calories.zero? %>
-
   <div class="fp-board fp-board-4 mt-auto">
     <div>
       <p class="fp-label mb-2"><%= icon "fire", class: "text-orange" %> <%= t('calories') %></p>
@@ -44,4 +42,6 @@
       <span class="fp-score fp-score-md"><%= score diet.fat_g %></span><span class="fp-unit">g</span>
     </div>
   </div>
+
+  <%= render 'diets/analyze', percentage: diet.percentage_of_calories unless diet.calories.zero? %>
 </article>
