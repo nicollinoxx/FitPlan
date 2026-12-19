@@ -1,0 +1,25 @@
+<%= raw({
+  id: "/",
+  name: "FitPlan",
+  short_name: "FitPlan",
+  description: strip_tags(t("welcome.subtitle_html")).squish,
+  lang: I18n.locale,
+  start_url: root_path,
+  scope: "/",
+  display: "standalone",
+  orientation: "portrait",
+  background_color: ApplicationHelper::THEME_COLORS.fetch(cookies[:theme].to_s, ApplicationHelper::THEME_COLORS["light"]),
+  theme_color: ApplicationHelper::THEME_COLORS.fetch(cookies[:theme].to_s, ApplicationHelper::THEME_COLORS["light"]),
+  categories: %w[health fitness lifestyle],
+  icons: [
+    { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    { src: "/icon.png", sizes: "512x512", type: "image/png" },
+    { src: "/icon.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    { src: "/icon.svg", sizes: "any", type: "image/svg+xml" }
+  ],
+  shortcuts: [
+    { name: t("link_sheets"), url: sheets_path, icons: [ { src: "/icon-192.png", sizes: "192x192" } ] },
+    { name: t("link_dashboard"), url: dashboard_path, icons: [ { src: "/icon-192.png", sizes: "192x192" } ] },
+    { name: t("link_recommendations"), url: new_recommendation_path, icons: [ { src: "/icon-192.png", sizes: "192x192" } ] }
+  ]
+}.to_json) %>

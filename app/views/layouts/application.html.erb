@@ -7,7 +7,18 @@
     <%= csp_meta_tag %>
 
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="icon" type="image/png" href="/icon-192.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <% unless turbo_native_app? %>
+      <link rel="manifest" href="<%= pwa_manifest_path(format: :json) %>">
+      <meta name="service-worker" content="<%= pwa_service_worker_path(format: :js) %>">
+      <meta name="mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-title" content="FitPlan">
+      <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <% end %>
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
