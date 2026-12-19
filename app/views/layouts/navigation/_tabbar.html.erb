@@ -1,0 +1,7 @@
+<nav class="fp-tabbar hide-on-mobile d-lg-none" aria-label="<%= t('main_navigation') %>">
+  <%= tab_link_to t('link_sheets'), sheets_path, section: :sheets, glyph: 'clipboard-data' %>
+  <%= tab_link_to t('link_recommendations_short'), new_recommendation_path, section: :recommendations, glyph: 'stars', fill: false %>
+  <%= tab_link_to t('link_dashboard'), dashboard_path, section: :dashboard, glyph: 'bar-chart' %>
+  <%= tab_link_to t('link_rankings'), global_rankings_path, section: :rankings, glyph: 'trophy' %>
+  <%= tab_link_to t('link_profiles'), social_profiles_path, section: :profiles, glyph: 'people' %>
+</nav>

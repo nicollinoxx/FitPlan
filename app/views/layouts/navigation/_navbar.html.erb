@@ -1,0 +1,22 @@
+<header data-controller="topbar" class="hide-on-mobile d-lg-none navbar fp-topbar border-bottom sticky-top top-0 z-4 py-2 mb-3">
+  <div class="container d-flex align-items-center gap-2">
+    <%= link_to root_path, class: 'navbar-brand d-flex align-items-center gap-2 py-0 me-auto' do %>
+      <%= image_tag 'logo.svg', alt: '', height: 26, width: 26 %>
+      <span class="fp-wordmark">FitPlan</span>
+    <% end %>
+
+    <%= link_to sheets_shares_path,
+          class: "btn fp-icon-btn #{nav_section == :shares ? 'btn-success' : 'btn-link text-body'}",
+          title: t('link_sheet_requests'), aria: { label: t('link_sheet_requests'), current: ('page' if nav_section == :shares) } do %>
+      <%= icon "inbox", class: "fs-5" %>
+    <% end %>
+
+    <div class="fp-installed-only"><%= render 'layouts/avatar' %></div>
+
+    <div class="fp-browser-only">
+      <button type="button" class="btn btn-link text-body fp-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="<%= t("menu") %>">
+        <%= icon "list", class: "fs-4" %>
+      </button>
+    </div>
+  </div>
+</header>

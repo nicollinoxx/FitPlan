@@ -1,7 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Lays each change the model proposes over the workout or meal as it is now,
-// field by field, so the preview shows exactly what saving would replace.
 export default class extends Controller {
   static targets = ["list", "empty", "changeTemplate", "fieldTemplate"]
   static values = { labels: Object, charges: Object, color: String }

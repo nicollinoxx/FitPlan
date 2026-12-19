@@ -1,7 +1,34 @@
 pt:
+  number:
+    format:
+      delimiter: '.'
+      separator: ','
+      precision: 2
+
+  time:
+    formats:
+      long: '%d/%m/%Y às %H:%M'
+
   date:
     formats:
       default: '%d/%m/%Y'
+      chart_day:   '%d %b'
+      chart_month: '%b %Y'
+      chart_year:  '%Y'
+    abbr_month_names:
+      -
+      - jan
+      - fev
+      - mar
+      - abr
+      - mai
+      - jun
+      - jul
+      - ago
+      - set
+      - out
+      - nov
+      - dez
     day_names:
       - Domingo
       - Segunda-feira
@@ -21,6 +48,12 @@ pt:
   link_profiles:       'Perfis'
   link_rankings:       'Ranking'
   link_recommendations: 'Recomendações'
+  link_recommendations_short: 'IA'
+  nav_group_sheets: 'Planilhas'
+  link_my_sheets: 'Minhas planilhas'
+  link_shares: 'Compartilhamentos'
+  main_navigation: 'Navegação principal'
+  menu: 'Menu'
 
   #languages
   language:     'Idioma'
@@ -39,6 +72,8 @@ pt:
   complete:           "Concluir"
   completed:          "Concluído"
   uncompleted:        "Não Concluído"
+  undo_completion:    'Desfazer conclusão'
+  close:              'Fechar'
   today:              "hoje"
   reorder:            "Ordenar"
   done:               "Pronto"
@@ -150,9 +185,25 @@ pt:
   diet:               "Dieta"
 
   sheets:
+    requests:
+      request:
+        pending: 'Pendente'
+        preview: 'Ver prévia'
+        accept: 'Aceitar e copiar'
+        reject: 'Recusar'
+      preview_content:
+        preview: 'Prévia de ficha compartilhada'
     legend:
       suggested:            'Sugerida por IA'
     sheet:
+      exercises:
+        one:   '%{count} exercício'
+        other: '%{count} exercícios'
+      meals:
+        one:   '%{count} refeição'
+        other: '%{count} refeições'
+      empty:  'Sem itens ainda'
+      done_today: 'Concluída %{count}x hoje'
       suggested:            'Criada por sugestão de IA'
     index:
       title:                'Planilhas'
@@ -187,6 +238,8 @@ pt:
         description:        'Descrição da planilha...'
     shares:
       index:
+        empty_sent: 'Você ainda não enviou fichas. Toque em Novo para compartilhar.'
+        empty_received: 'Nenhuma ficha recebida ainda.'
         title:    'Compartilhamentos'
         filter:   'Filtrar'
         filters:
@@ -221,6 +274,11 @@ pt:
   show_video:         'Mostrar vídeo'
 
   workouts:
+    timer:
+      toggle:          'Iniciar ou pausar intervalo'
+      reset:           'Zerar intervalo'
+      complete_series: 'Concluir uma série'
+      reset_series:    'Recomeçar séries'
     show:
       title:                'Treino'
     edit:
@@ -296,6 +354,10 @@ pt:
       generating:           'Gerando, pode levar até um minuto…'
       disclaimer:           'As recomendações são geradas por Inteligência Artificial de terceiros (OpenRouter). O usuário é responsável por revisar, validar e adaptar os treinos e dietas antes de aplicá-los.'
     connect:
+      steps:
+        connect: 'Conecte sua conta gratuita do OpenRouter'
+        answer: 'Conte seu objetivo, rotina e preferências'
+        review: 'Revise a sugestão e salve como planilha'
       title:                'Planilhas sugeridas por IA'
       description:          'Conecte sua conta do OpenRouter para receber sugestões de treinos e dietas usando apenas modelos gratuitos.'
       connect:              'Conectar com OpenRouter'
@@ -358,10 +420,15 @@ pt:
       discard:              'Descartar'
 
   welcome:
+    preview:
+      sheet:    'Treino A – Peito'
+      exercise: 'Supino reto'
+      next:     'Supino inclinado'
+      streak:   'dias seguidos'
     title: "FitPlan"
     subtitle_html: >
       Construa e organize seus treinos e dietas de forma
-      <span class="text-primary fw-medium">prática, personalizada com possibilidade de compartilhamento.</span>
+      prática, personalizada com possibilidade de compartilhamento.
     sign_in: "Entrar"
     sign_up: "Criar Conta"
     section_signup: "Não tem uma conta?"
@@ -407,6 +474,10 @@ pt:
         description: "Conclusões desta semana comparadas com a semana passada"
         vs_last_week: "vs semana passada"
     charts:
+      empty:         "Nada para mostrar neste período ainda."
+      table:         "Ver como tabela"
+      period:        "Período"
+      keyboard_hint: "Use as setas para percorrer as datas."
       charts:
         sheets_created: "Fichas criadas por"
         diets_calories_by_sheet: "Calorias das dietas por ficha"
@@ -442,6 +513,7 @@ pt:
       one:       '%{count} dia'
       other:     '%{count} dias'
     tabs:
+      label: 'Tipo de ranking'
       global:    'Global'
       friends:   'Amigos'
     summary:
@@ -461,6 +533,8 @@ pt:
   social:
     profiles:
       index:
+        hint: 'Busque pelo nome ou pelo @ para encontrar pessoas e seguir.'
+        no_results: 'Ninguém encontrado para “%{query}”.'
         title:     "Perfis"
         placeholder:
           query:   'Buscar usuários...'
@@ -468,9 +542,11 @@ pt:
         followers: "%{count} seguidores"
         followings: "%{count} seguindo"
       followers:
+        empty: 'Ninguém segue este perfil ainda.'
         title:     'Seguidores'
         unseen:    'Novo seguidor'
       followings:
+        empty: 'Este perfil ainda não segue ninguém.'
         title:     'Seguindo'
 
   #healthy_metric------------------------------------
@@ -507,6 +583,14 @@ pt:
       user_agent: 'Dispositivo'
       ip_address: 'Endereço IP'
       created_at: 'Criado em'
+      hint: "Aparelhos e navegadores conectados à sua conta. Encerre os que você não reconhece."
+      current: "Este aparelho"
+      created: "Entrou em %{time}"
+      end: "Encerrar sessão"
+      end_confirm: "Encerrar esta sessão? O aparelho precisará entrar de novo."
+      device: "%{browser} no %{system}"
+      app: "App FitPlan (%{platform})"
+      unknown: "Aparelho desconhecido"
     new:
       title:        'Entrar'
       submit:       'Entrar'
@@ -560,13 +644,22 @@ pt:
           title:                  'Segurança & Credenciais'
           change_password:        'Alterar senha'
           change_email:           'Alterar endereço de e-mail'
+          unverified: "Não verificado"
+          change_password_hint: "Use uma senha que você não usa em outro lugar"
         session:
           title:                  'Sessão'
           collection_sessions:    'Sessões'
+          count:
+            one: "%{count} aparelho conectado"
+            other: "%{count} aparelhos conectados"
         preferences:
           title:                  'Preferências'
           language:               'Idioma'
           color_scheme:           'Tema'
+          themes:
+            light: "Claro"
+            dark: "Escuro"
+            system: "Sistema"
     profiles:
       edit:
         title:                   'Editar informações'
@@ -580,8 +673,20 @@ pt:
       show:
         title:                   'Perfil'
         profile:                 'Perfil'
-        edit:                    'Editar'
-        metrics:                 'Métricas'
+        edit: "Editar perfil"
+        metrics: "Métricas de saúde"
+        logout_confirm: "Sair desta conta neste aparelho?"
+        change_photo: "Trocar foto"
+        remove_photo: "Remover foto"
+        account: "Conta"
+        photo_options: "Opções da foto"
+        add_photo: "Adicionar foto"
+        save_photo: "Salvar foto"
+        dashboard_hint: "Seu progresso e sequências"
+        settings_hint: "E-mail, senha, idioma e tema"
+        streak:
+          one: "%{count} dia seguido"
+          other: "%{count} dias seguidos"
     avatars:
       edit:
         title:                   'Editar avatar'
@@ -603,6 +708,7 @@ pt:
           password_challenge:            "Senha atual"
         placeholder:
           email:                         'email@exemplo.com'
+        current: "E-mail atual: %{email}"
 
     password_resets:
       edit:

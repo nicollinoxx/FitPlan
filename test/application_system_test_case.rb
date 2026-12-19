@@ -1,5 +1,13 @@
 require "test_helper"
 
+Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
+  def execute_cdp(command, params = {})
+    return super unless command == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    super("Network.clearBrowserCookies")
+  end
+end)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [1400, 1400] do |options|
     options.add_preference(:intl, accept_languages: I18n.default_locale.to_s)

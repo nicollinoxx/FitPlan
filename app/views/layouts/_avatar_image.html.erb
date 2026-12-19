@@ -1,0 +1,5 @@
+<% if current_user_avatar&.attached? %>
+  <%= image_tag current_user_avatar, class: 'fp-avatar', alt: '' %>
+<% else %>
+  <span class="fp-avatar fp-avatar-placeholder"><%= icon "person-fill", class: "fs-5" %></span>
+<% end %>

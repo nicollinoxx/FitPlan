@@ -2,6 +2,7 @@
   "name": "app",
   "private": "true",
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@popperjs/core": "^2.11.8",
     "@rails/actiontext": "^8.0.200",
     "autoprefixer": "^10.4.19",

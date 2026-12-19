@@ -12,6 +12,8 @@ export default class extends Controller {
   start() {
     if (this.timer) return
 
+    this.element.dataset.running = ""
+
     this.timer = setInterval(() => {
       if (--this.remaining < 0) return this.finish()
 
@@ -19,9 +21,14 @@ export default class extends Controller {
     }, 1000)
   }
 
+  toggle() {
+    this.timer ? this.pause() : this.start()
+  }
+
   pause() {
     clearInterval(this.timer)
     this.timer = null
+    delete this.element.dataset.running
   }
 
   stop() {
@@ -36,6 +43,9 @@ export default class extends Controller {
   }
 
   render() {
-    this.displayTarget.textContent = `${this.remaining}s`
+    const minutes = String(Math.floor(this.remaining / 60)).padStart(2, "0")
+    const seconds = String(this.remaining % 60).padStart(2, "0")
+
+    this.displayTarget.textContent = `${minutes}:${seconds}`
   }
 }
