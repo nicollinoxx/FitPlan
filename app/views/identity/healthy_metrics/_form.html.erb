@@ -1,35 +1,40 @@
-<%= form_with(model: @healthy_metric, url: identity_healthy_metric_path) do |form| %>
-    <% if healthy_metric.errors.any? %>
-      <div style="color: red">
-        <h2><%= pluralize(healthy_metric.errors.count, t('error')) %> <%= t('.error_message_form')%></h2>
+<%= form_with(model: healthy_metric, url: identity_healthy_metric_path, class: "fp-surface fp-health-form") do |form| %>
+  <%= render "shared/form_errors", record: healthy_metric, message: t(".error_message_form") %>
 
-        <ul>
-          <% healthy_metric.errors.each do |error| %>
-            <li><%= error.full_message %></li>
-          <% end %>
-        </ul>
+  <p class="fp-health-note mt-0 mb-3"><%= icon "info-circle" %><span><%= t('healthy_metric.form.hint') %></span></p>
+
+  <div class="row g-3">
+    <div class="col-6">
+      <%= form.label :height, class: 'fp-label mb-2' do %><%= icon "rulers" %> <%= t('height') %><% end %>
+      <div class="input-group">
+        <%= form.number_field :height, class: "form-control", placeholder: "1,75", step: "0.01", min: 0.5, max: 2.6, inputmode: "decimal" %>
+        <span class="input-group-text">m</span>
       </div>
-    <% end %>
-
-    <div class="mb-3">
-        <%= form.label :height, t('height'), style: "display: block", class: 'form-label' %>
-        <%= form.number_field :height, value: @healthy_metric.height, class: "form-control", placeholder: "1,75", step: "any", min: 1 %>
     </div>
 
-    <div class="mb-3">
-        <%= form.label :weight, t('weight'), style: "display: block", class: 'form-label' %>
-        <%= form.number_field :weight, value: @healthy_metric.weight, class: "form-control", placeholder: "65,2", step: "any", min: 1 %>
+    <div class="col-6">
+      <%= form.label :weight, class: 'fp-label mb-2' do %><%= icon "speedometer2" %> <%= t('weight') %><% end %>
+      <div class="input-group">
+        <%= form.number_field :weight, class: "form-control", placeholder: "65,2", step: "0.1", min: 1, inputmode: "decimal" %>
+        <span class="input-group-text">kg</span>
+      </div>
     </div>
 
-    <div class="mb-3">
-      <%= form.label :birth_date, "#{t('age')} (DD-MM-YYYY)", class: 'form-label' %>
+    <div class="col-12">
+      <%= form.label :birth_date, class: 'fp-label mb-2' do %><%= icon "calendar3" %> <%= t('healthy_metric.form.birth_date') %><% end %>
       <%= form.date_field :birth_date, class: "form-control", max: Date.today %>
     </div>
 
-    <div class="mb-3">
-      <%= form.label :gender, t('gender'), style: "display: block", class: 'form-label' %>
-      <%= form.select :gender, options_for_select([[t('male'), 'male'], [t('female'), 'female']], @healthy_metric.gender), { include_blank: true }, { class: "form-select" } %>
-    </div>
+    <fieldset class="col-12">
+      <legend class="fp-label mb-2"><%= icon "gender-ambiguous" %> <%= t('gender') %></legend>
+      <div class="fp-chips fp-chips-wrap" role="radiogroup">
+        <% [ [ 'male', t('male'), 'gender-male' ], [ 'female', t('female'), 'gender-female' ], [ '', t('healthy_metric.form.unspecified'), nil ] ].each do |value, label, glyph| %>
+          <%= form.radio_button :gender, value, checked: healthy_metric.gender.to_s == value, class: 'btn-check' %>
+          <%= form.label "gender_#{value}", class: 'fp-chip' do %><%= icon glyph if glyph %><%= label %><% end %>
+        <% end %>
+      </div>
+    </fieldset>
+  </div>
 
-    <%= form.submit t("save"), class: "btn btn-success" %>
+  <%= form.button icon_label("check2", t("save"), class: "me-1"), type: :submit, class: "btn btn-success w-100 mt-4" %>
 <% end %>

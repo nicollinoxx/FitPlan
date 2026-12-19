@@ -1,0 +1,13 @@
+<%# locals: (glyph:, label:, value:, unit: nil) %>
+<div class="col-6 col-md-3">
+  <div class="fp-surface fp-metric">
+    <h2 class="fp-label mb-0"><%= icon glyph %> <%= label %></h2>
+    <p class="fp-metric-value mb-0 mt-auto">
+      <% if value.present? %>
+        <span class="fp-score <%= "fp-health-text" unless unit %>"><%= value %></span><%= tag.span(unit, class: "fp-unit") if unit %>
+      <% else %>
+        <%= link_to t("healthy_metric.show.complete"), edit_identity_healthy_metric_path, class: "small fw-semibold" %>
+      <% end %>
+    </p>
+  </div>
+</div>

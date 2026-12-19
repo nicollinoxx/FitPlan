@@ -1,0 +1,56 @@
+<section class="fp-surface fp-health h-100" aria-labelledby="tmb_title">
+  <h2 id="tmb_title" class="fp-label"><%= icon "fire", class: "text-orange" %> <%= t('healthy_metric.tmb.title') %></h2>
+
+  <% if metric.tmb %>
+    <% selected = "moderately_active" %>
+
+    <div class="fp-health-value">
+      <span class="fp-score fp-score-lg"><%= score metric.tmb.round %></span><span class="fp-unit"><%= t('healthy_metric.tmb.per_day') %></span>
+    </div>
+    <p class="fp-health-lead"><%= t('healthy_metric.tmb.rest') %></p>
+
+    <div data-controller="healthy-metrics--activity">
+      <fieldset class="mb-3">
+        <legend class="fp-label mb-2"><%= icon "activity" %> <%= t('healthy_metric.tmb.activity') %></legend>
+
+        <div class="fp-chips fp-chips-wrap" role="radiogroup">
+          <% HealthyMetric::ACTIVITY_FACTORS.each_key do |level| %>
+            <input type="radio" class="btn-check" name="activity_level" id="activity_<%= level %>" value="<%= level %>"
+              <%= 'checked' if level == selected %> data-action="healthy-metrics--activity#select">
+            <label class="fp-chip" for="activity_<%= level %>">
+              <%= icon RecommendationsHelper::ACTIVITY_ICONS[level] %><%= t("recommendations.form.activity_levels.#{level}") %>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <% HealthyMetric::ACTIVITY_FACTORS.each_key do |level| %>
+        <div data-healthy-metrics--activity-target="panel" data-level="<%= level %>" <%= 'hidden' unless level == selected %>>
+          <p class="fp-health-daily">
+            <span class="fp-label"><%= t('healthy_metric.tmb.daily') %></span>
+            <span><span class="fp-score fp-score-md"><%= score metric.daily_energy(level) %></span><span class="fp-unit"><%= t('healthy_metric.tmb.per_day') %></span></span>
+          </p>
+
+          <ul class="fp-goals">
+            <% metric.calorie_targets(level).each do |goal, calories| %>
+              <li class="fp-goal fp-goal-<%= goal %>">
+                <span class="fp-goal-icon"><%= icon Identity::HealthyMetricsHelper::GOAL_ICONS[goal] %></span>
+                <span class="min-w-0">
+                  <strong class="d-block"><%= t("healthy_metric.tmb.goals.#{goal}") %></strong>
+                  <small class="text-body-secondary"><%= t("healthy_metric.tmb.hints.#{goal}") %></small>
+                </span>
+                <span class="fp-goal-value"><span class="fp-score"><%= score calories %></span><span class="fp-unit">kcal</span></span>
+              </li>
+            <% end %>
+          </ul>
+
+          <% if metric.deficit_limited?(level) %>
+            <p class="fp-health-note text-warning-emphasis"><%= icon "shield-exclamation" %><span><%= t('healthy_metric.tmb.floor') %></span></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="fp-health-missing"><%= t('healthy_metric.tmb.missing') %> <%= link_to t('healthy_metric.show.complete'), edit_identity_healthy_metric_path %></p>
+  <% end %>
+</section>

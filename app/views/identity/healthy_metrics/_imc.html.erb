@@ -1,0 +1,40 @@
+<section class="fp-surface fp-health h-100" aria-labelledby="imc_title">
+  <h2 id="imc_title" class="fp-label"><%= icon "person-arms-up" %> <%= t('healthy_metric.imc.title') %></h2>
+
+  <% if metric.imc %>
+    <% current = metric.imc_class %>
+
+    <div class="fp-health-value">
+      <span class="fp-score fp-score-lg"><%= score metric.imc %></span><span class="fp-unit">kg/m²</span>
+      <span class="fp-imc-badge fp-imc-<%= current %>"><%= t("healthy_metric.imc.classes.#{current}") %></span>
+    </div>
+
+    <div class="fp-imc-scale" role="img" aria-label="<%= t('healthy_metric.imc.scale', value: score(metric.imc), class: t("healthy_metric.imc.classes.#{current}")) %>">
+      <div class="fp-imc-track">
+        <% metric.imc_ranges.each do |name, from, to| %>
+          <span class="fp-imc-<%= name %>" style="width: <%= imc_segment_width(from, to) %>%"></span>
+        <% end %>
+      </div>
+      <span class="fp-imc-marker" style="left: <%= metric.imc_scale_position %>%"></span>
+    </div>
+
+    <table class="fp-imc-table">
+      <caption><%= t('healthy_metric.imc.table') %></caption>
+      <tbody>
+        <% metric.imc_ranges.each do |name, from, to| %>
+          <tr class="<%= 'is-current' if name == current %>" <%= 'aria-current="true"'.html_safe if name == current %>>
+            <th scope="row"><span class="fp-imc-name"><span class="fp-imc-dot fp-imc-<%= name %>" aria-hidden="true"></span><%= t("healthy_metric.imc.classes.#{name}") %></span><% if name == current %><span class="visually-hidden">, <%= t('healthy_metric.imc.current') %></span><% end %></th>
+            <td><%= imc_range_label(from, to) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% unless metric.imc_for_adults? %>
+      <p class="fp-health-note text-warning-emphasis"><%= icon "exclamation-circle" %><span><%= t('healthy_metric.imc.minor') %></span></p>
+    <% end %>
+    <p class="fp-health-note"><%= icon "info-circle" %><span><%= t('healthy_metric.imc.muscle') %></span></p>
+  <% else %>
+    <p class="fp-health-missing"><%= t('healthy_metric.imc.missing') %> <%= link_to t('healthy_metric.show.complete'), edit_identity_healthy_metric_path %></p>
+  <% end %>
+</section>

@@ -1,4 +1,6 @@
 class HealthyMetric < ApplicationRecord
+  include BodyMassIndex, EnergyExpenditure
+
   belongs_to :user
 
   validates :height, :weight, numericality: { greater_than: 0 }, allow_nil: true

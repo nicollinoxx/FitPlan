@@ -550,8 +550,8 @@ pt:
         title:     'Seguindo'
 
   #healthy_metric------------------------------------
-  height: 'Altura (cm)'
-  weight: 'Peso (kg)'
+  height: 'Altura'
+  weight: 'Peso'
   age:    'Idade'
   gender: 'Gênero'
   imc:    'IMC'
@@ -567,6 +567,53 @@ pt:
       title: 'Editar Métricas Corporais'
     show:
       title: 'Métricas Corporais'
+      years: 'anos'
+      empty: 'Informe altura e peso para ver seu IMC; com data de nascimento e gênero, calculamos também a TMB.'
+      fill: 'Preencher métricas'
+      complete: 'Completar'
+    imc:
+      title: 'Índice de massa corporal'
+      table: 'Classificação da OMS para adultos'
+      current: 'Você está aqui'
+      scale: 'IMC %{value} na régua, faixa %{class}'
+      below: 'abaixo de %{value}'
+      between: '%{from} a %{to}'
+      above: '%{value} ou mais'
+      minor: 'Para menores de 18 anos o IMC é avaliado por percentil de idade e sexo; esta tabela vale para adultos.'
+      muscle: 'O IMC não diferencia músculo de gordura: quem treina força pode ficar acima do normal mesmo com pouca gordura.'
+      missing: 'Informe altura e peso para calcular o IMC.'
+      classes:
+        underweight: 'Abaixo do peso'
+        normal: 'Peso normal'
+        overweight: 'Sobrepeso'
+        obesity_1: 'Obesidade grau I'
+        obesity_2: 'Obesidade grau II'
+        obesity_3: 'Obesidade grau III'
+    tmb:
+      title: 'Taxa metabólica basal'
+      rest: 'O que seu corpo gasta num dia em repouso.'
+      activity: 'Quanto você se movimenta?'
+      daily: 'Gasto diário estimado'
+      per_day: 'kcal/dia'
+      goals:
+        lose_weight: 'Perder peso'
+        maintain_weight: 'Manter o peso'
+        gain_muscle: 'Ganhar massa'
+      hints:
+        lose_weight: '−500 kcal, cerca de 0,5 kg por semana'
+        maintain_weight: 'o mesmo que você gasta'
+        gain_muscle: '+300 kcal, superávit moderado'
+      floor: 'A meta para perder peso foi limitada à sua TMB: comer menos que isso sem acompanhamento não é recomendado.'
+      missing: 'Informe data de nascimento e gênero para calcular a TMB.'
+    method:
+      title: 'Como calculamos'
+      imc: 'IMC = peso ÷ altura². Faixas da Organização Mundial da Saúde para adultos.'
+      tmb: 'TMB pela equação de Mifflin-St Jeor; o gasto diário multiplica a TMB por um fator de atividade, de 1,2 (sedentário) a 1,725 (muito ativo).'
+      disclaimer: 'São estimativas para orientar. Para um plano individual, procure um nutricionista ou médico.'
+    form:
+      birth_date: 'Data de nascimento'
+      unspecified: 'Prefiro não informar'
+      hint: 'Altura e peso calculam o IMC. Data de nascimento e gênero completam a TMB.'
 
   #sessions------------------------------
   sessions:
@@ -637,6 +684,9 @@ pt:
 
   #identity----------------------------
   identity:
+    healthy_metrics:
+      form:
+        error_message_form: 'impediram estas métricas de serem salvas:'
     settings:
       show:
         title:                    'Configurações'
