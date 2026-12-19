@@ -15,3 +15,13 @@ fixture_diet_pending:
   sheet: empty_diet
   diet: fixture_diet
   completed_at: <%= Time.current %>
+
+done_workout_completion:
+  sheet: done_workout_sheet
+  workout: done_workout
+  completed_at: <%= Time.current %>
+
+done_diet_completion:
+  sheet: done_diet_sheet
+  diet: done_diet
+  completed_at: <%= Time.current %>

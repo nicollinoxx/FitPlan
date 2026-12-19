@@ -13,3 +13,17 @@ lazaro:
   password_digest: <%= BCrypt::Password.create("Secret1*3*5*") %>
   handle: "123"
   verified: true
+
+finisher:
+  name: "finisher"
+  email: finisher@hotmail.com
+  password_digest: <%= BCrypt::Password.create("Secret1*3*5*") %>
+  handle: "finisher"
+  verified: true
+
+outsider:
+  name: "Outsider"
+  email: outsider@example.com
+  password_digest: <%= BCrypt::Password.create("Secret1*3*5*") %>
+  handle: "outsider"
+  verified: true

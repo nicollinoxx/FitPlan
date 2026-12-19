@@ -16,13 +16,14 @@ class Workouts::CompletionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy completion" do
-    @sheet.completions.create!(workout: @workout)
+    sign_in_as(users(:finisher))
+    sheet = sheets(:done_workout_sheet)
 
     assert_difference("Completion.count", -1) do
-      delete sheet_workout_completion_url(@sheet, @workout)
+      delete sheet_workout_completion_url(sheet, workouts(:done_workout))
     end
 
-    assert_redirected_to sheet_workouts_url(@sheet)
+    assert_redirected_to sheet_workouts_url(sheet)
   end
 
   test "should create sheet_completion when all workouts decremented to zero" do

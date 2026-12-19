@@ -16,13 +16,14 @@ class Diets::CompletionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy completion" do
-    @sheet.completions.create!(diet: @diet)
+    sign_in_as(users(:finisher))
+    sheet = sheets(:done_diet_sheet)
 
     assert_difference("Completion.count", -1) do
-      delete sheet_diet_completion_url(@sheet, @diet)
+      delete sheet_diet_completion_url(sheet, diets(:done_diet))
     end
 
-    assert_redirected_to sheet_diets_url(@sheet)
+    assert_redirected_to sheet_diets_url(sheet)
   end
 
   test "should create sheet_completion when all diets completed" do

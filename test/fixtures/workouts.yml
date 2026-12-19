@@ -31,3 +31,11 @@ fixture_workout:
   charge: MyString
   sheet: one
   position: 3
+
+done_workout:
+  exercise: Done Workout
+  series: 1
+  repetitions: 8
+  charge: MyString
+  sheet: done_workout_sheet
+  position: 1

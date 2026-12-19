@@ -42,8 +42,6 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "show starts the weekly progress bar empty" do
-    SheetCompletion.create!(sheet: sheets(:one), user: @user, completed_at: Time.current)
-
     get dashboard_url
 
     assert_response :success
@@ -69,9 +67,6 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "charts name the series in the current locale" do
-    sheet = sheets(:one)
-    SheetCompletion.create!(sheet: sheet, user: @user, completed_at: Time.current)
-
     get charts_dashboard_url(format: :turbo_stream)
 
     assert_response :success

@@ -35,3 +35,12 @@ fixture_diet:
   calories: 300
   sheet: two
   position: 4
+
+done_diet:
+  meal: Done Diet
+  protein_g: 9.99
+  carbohydrate_g: 9.99
+  fat_g: 9.99
+  calories: 9.99
+  sheet: done_diet_sheet
+  position: 1

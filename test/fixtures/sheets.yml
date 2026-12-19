@@ -27,3 +27,17 @@ empty_diet:
   description: "No diets here"
   sheet_type: diet
   user: lazaro_nixon
+
+done_workout_sheet:
+  position: 1
+  name: Done Workout Sheet
+  description: "A workout already done"
+  sheet_type: workout
+  user: finisher
+
+done_diet_sheet:
+  position: 2
+  name: Done Diet Sheet
+  description: "A diet already done"
+  sheet_type: diet
+  user: finisher

@@ -5,3 +5,7 @@ one:
 two:
   sender: lazaro
   recipient: lazaro_nixon
+
+between_others:
+  sender: lazaro
+  recipient: outsider

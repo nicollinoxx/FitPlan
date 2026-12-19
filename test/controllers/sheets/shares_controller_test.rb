@@ -33,7 +33,7 @@ class Sheets::SharesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should redirect to shares when the share belongs to others" do
-    share = SheetShare.create!(sender: @recipient, recipient: outsider)
+    share = sheet_shares(:between_others)
 
     get sheets_share_url(share, filter: "sent")
 
@@ -63,7 +63,7 @@ class Sheets::SharesControllerTest < ActionDispatch::IntegrationTest
 
   test "should not share with someone who is not a friend" do
     assert_no_difference "SheetShare.count" do
-      post sheets_shares_url, params: { handle: outsider.handle, sheet_ids: [ sheets(:one).id ] }
+      post sheets_shares_url, params: { handle: users(:outsider).handle, sheet_ids: [ sheets(:one).id ] }
     end
 
     assert_response :not_found
@@ -79,7 +79,7 @@ class Sheets::SharesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not destroy a share that belongs to others" do
-    share = SheetShare.create!(sender: @recipient, recipient: outsider)
+    share = sheet_shares(:between_others)
 
     assert_no_difference "SheetShare.count" do
       delete sheets_share_url(share)
@@ -87,9 +87,4 @@ class Sheets::SharesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
   end
-
-  private
-    def outsider
-      @outsider ||= User.create!(name: "Outsider", email: "outsider@example.com", password: "Secret1*3*5*")
-    end
 end
