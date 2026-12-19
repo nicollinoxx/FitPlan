@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "manifest"       => "rails/pwa#manifest",       as: :pwa_manifest
+  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+
   get "welcome", to: "welcome#index"
   get    "sign_in", to: "sessions#new"
   post   "sign_in", to: "sessions#create"

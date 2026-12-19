@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>FitPlan · sem conexão</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <style>
+      :root { color-scheme: light dark; --bg: #f4f6f5; --ink: #1a1f24; --muted: rgba(26, 31, 36, .68); --card: #fff; --line: #e1e5e3; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0f1317; --ink: #e8ecea; --muted: rgba(232, 236, 234, .68); --card: #171c21; --line: #262d33; } }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+        padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+        background: var(--bg); color: var(--ink);
+        font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main { max-width: 22rem; text-align: center; }
+      img { width: 4rem; height: 4rem; border-radius: 1rem; }
+      h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; margin: 1.25rem 0 .5rem; }
+      p { color: var(--muted); margin: 0 0 1.5rem; }
+      a {
+        display: inline-block; padding: .75rem 1.5rem; border-radius: .625rem;
+        background: #00ff87; color: #000; font-weight: 600; text-decoration: none;
+      }
+      a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      small { display: block; margin-top: 2rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icon.svg" alt="">
+      <h1>Você está sem internet</h1>
+      <p>Suas planilhas voltam assim que a conexão voltar.</p>
+      <a href="/">Tentar de novo</a>
+      <small lang="en">You're offline. Your sheets come back as soon as you're connected.</small>
+    </main>
+  </body>
+</html>
