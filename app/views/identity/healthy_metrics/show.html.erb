@@ -1,13 +1,32 @@
-<% content_for(:title, t('healthy_metric.show.title')) %>
+<% metric = @healthy_metric %>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h1>
-    <%= link_to identity_profile_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-      <i class="bi bi-arrow-left-short"></i><%= t('healthy_metric.show.title') %>
-    <% end %>
-  </h1>
+<%= page_header t("healthy_metric.show.title"), back: identity_profile_path do %>
+  <%= link_to icon_label("pencil", t("edit"), class: "me-1"), edit_identity_healthy_metric_path, data: { controller: "bridge--nav-button", bridge_title: t("edit") }, class: "btn btn-outline-body" %>
+<% end %>
 
-  <%= link_to t('edit'), edit_identity_healthy_metric_path(@metric), data: { controller: "bridge--nav-button", bridge_title: t('edit') }, class: 'btn btn-success' %>
-</div>
+<% if healthy_metric_blank?(metric) %>
+  <%= empty_state "person-heart", t("healthy_metric.show.empty") do %>
+    <%= link_to t("healthy_metric.show.fill"), edit_identity_healthy_metric_path, class: "btn btn-success" %>
+  <% end %>
+<% else %>
+  <div class="row g-2 g-md-3 mb-3">
+    <%= render "measure", glyph: "speedometer2", label: t("weight"), value: metric.weight && score(metric.weight), unit: "kg" %>
+    <%= render "measure", glyph: "rulers", label: t("height"), value: metric.height && number_with_precision(metric.height, precision: 2), unit: "m" %>
+    <%= render "measure", glyph: "calendar3", label: t("age"), value: metric.age, unit: t("healthy_metric.show.years") %>
+    <%= render "measure", glyph: "gender-ambiguous", label: t("gender"), value: metric.gender && t(metric.gender) %>
+  </div>
 
-<%= render 'healthy_metric', healthy_metric: @healthy_metric %>
+  <div class="row g-3">
+    <div class="col-lg-6"><%= render 'imc', metric: metric %></div>
+    <div class="col-lg-6"><%= render 'tmb', metric: metric %></div>
+  </div>
+
+  <details class="fp-surface fp-rank-about mt-3">
+    <summary><%= icon "calculator" %><span><%= t('healthy_metric.method.title') %></span><%= icon "chevron-down", class: "fp-rank-about-chevron" %></summary>
+    <ul>
+      <li><%= icon "person-arms-up" %><span><%= t('healthy_metric.method.imc') %></span></li>
+      <li><%= icon "fire", class: "text-orange" %><span><%= t('healthy_metric.method.tmb') %></span></li>
+      <li class="text-body-secondary"><%= icon "info-circle" %><span><%= t('healthy_metric.method.disclaimer') %></span></li>
+    </ul>
+  </details>
+<% end %>

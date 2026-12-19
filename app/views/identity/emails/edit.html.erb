@@ -1,57 +1,35 @@
-<% if Current.user.verified? %>
-  <% content_for(:title, t('.change_email_title')) %>
+<%= page_header Current.user.verified? ? t(".change_email_title") : t(".verify_email_title"), back: identity_settings_path, css: "fp-account" %>
 
-  <h1 class="mb-3">
-    <%= link_to identity_settings_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-      <i class="bi bi-arrow-left-short"></i><%= t('.change_email_title') %>
-    <% end %>
-  </h1>
-
-  <% if Current.user.unconfirmed_email? %>
-    <p class="text-body-secondary"><%= t('.pending_email', email: Current.user.unconfirmed_email) %></p>
-  <% end %>
-<% else %>
-  <% content_for(:title, t('.verify_email_title')) %>
-
-  <h1 class="mb-3">
-    <%= link_to identity_settings_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-      <i class="bi bi-arrow-left-short"></i><%= t('.verify_email_title') %>
-    <% end %>
-  </h1>
-
-  <p><%= t('.message_verification') %></p>
-  <p><%= button_to t('.send_verification_email'), identity_email_verification_path, class: 'btn btn-warning mb-4' %></p>
-<% end %>
-
-<%= form_with(url: identity_email_path, method: :patch, data: { controller: "bridge--form", action: "turbo:submit-start->bridge--form#submitStart turbo:submit-end->bridge--form#submitEnd" }) do |form| %>
-  <% if @user.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(@user.errors.count, t('error')) %> <%= t('.error_message_form')%> </h2>
-
-      <ul>
-        <% @user.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+<div class="fp-account">
+  <% if !Current.user.verified? %>
+    <div class="alert alert-warning d-flex gap-2 mb-3" role="status">
+      <%= icon "envelope-exclamation", class: "flex-shrink-0" %>
+      <div>
+        <p class="mb-2"><%= t('.message_verification') %></p>
+        <%= button_to t('.send_verification_email'), identity_email_verification_path, class: 'btn btn-sm btn-warning' %>
+      </div>
+    </div>
+  <% elsif Current.user.unconfirmed_email? %>
+    <div class="alert alert-info d-flex gap-2 mb-3" role="status">
+      <%= icon "hourglass-split", class: "flex-shrink-0" %>
+      <p class="mb-0"><%= t('.pending_email', email: Current.user.unconfirmed_email) %></p>
     </div>
   <% end %>
+</div>
 
-  <div class='mb-3'>
-    <%= form.label :email, t('.label.email'), style: "display: block", class: 'form-label' %>
-    <%= form.email_field :email, required: true, autofocus: true, class: 'form-control', placeholder: t('.placeholder.email') %>
+<%= form_with(url: identity_email_path, method: :patch, class: 'fp-account', data: { controller: "bridge--form", action: "turbo:submit-start->bridge--form#submitStart turbo:submit-end->bridge--form#submitEnd" }) do |form| %>
+  <%= render 'shared/form_errors', record: @user, message: t('.error_message_form') %>
+
+  <p class="fp-sheet-meta mb-3"><span><%= icon "envelope" %><%= t('.current', email: Current.user.email) %></span></p>
+
+  <div class="mb-3">
+    <%= form.label :email, t('.label.email'), class: 'form-label' %>
+    <%= form.email_field :email, required: true, autofocus: true, autocomplete: 'email', class: 'form-control', placeholder: t('.placeholder.email') %>
   </div>
 
-  <div class='mb-3'>
-    <%= form.label :password_challenge, t('.label.password_challenge'), style: "display: block", class: 'form-label' %>
-    <div class="position-relative" data-controller="password-visibility">
-      <%= form.password_field :password_challenge, required: true, autocomplete: "current-password", class: 'form-control pe-5', placeholder: "••••••••", data: { "password-visibility-target": "input" } %>
-      <button class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-2 text-body-secondary border-0" type="button" data-action="password-visibility#toggle" aria-label="<%= t('toggle_password_visibility') %>">
-        <i class="bi bi-eye" data-password-visibility-target="icon"></i>
-      </button>
-    </div>
-  </div>
+  <%= render 'shared/password_field', form:, field: :password_challenge, label: t('.label.password_challenge'), autocomplete: 'current-password' %>
 
-  <div class='mb-3'>
-    <%= form.submit t("save"), data: { "bridge--form-target": "submit", "bridge-title": t("save") }, class: 'btn btn-success' %>
+  <div class="mt-3">
+    <%= form.submit t('save'), data: { "bridge--form-target": "submit", "bridge-title": t("save") }, class: 'btn btn-success' %>
   </div>
 <% end %>

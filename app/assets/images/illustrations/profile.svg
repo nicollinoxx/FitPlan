@@ -1,0 +1,17 @@
+<svg class="fp-illustration" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <circle class="fp-ill-track" cx="118" cy="118" r="78" fill="none" stroke-width="10"/>
+  <circle class="fp-ill-ring" cx="118" cy="118" r="78" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="360 490" transform="rotate(-90 118 118)"/>
+  <circle class="fp-ill-muted" cx="118" cy="118" r="62"/>
+  <circle class="fp-ill-ink-soft" cx="118" cy="100" r="22"/>
+  <path class="fp-ill-ink-soft" d="M76 160 Q80 128 118 128 Q156 128 160 160 A62 62 0 0 1 76 160Z"/>
+  <g transform="translate(186 140)">
+    <rect class="fp-ill-surface fp-ill-float" width="116" height="64" rx="16"/>
+    <path class="fp-ill-orange" d="M30 18 C40 28 44 34 40 42 C38 48 33 50 28 50 C21 50 16 45 16 38 C16 32 20 28 22 24 C24 30 27 31 29 30 C27 25 27 21 30 18Z"/>
+    <text class="fp-ill-score" x="54" y="44" font-size="28">14</text>
+  </g>
+  <g transform="translate(206 36)">
+    <rect class="fp-ill-surface fp-ill-float" width="84" height="40" rx="12"/>
+    <circle class="fp-ill-trophy" cx="22" cy="20" r="8"/>
+    <text class="fp-ill-score" x="38" y="27" font-size="18">#3</text>
+  </g>
+</svg>

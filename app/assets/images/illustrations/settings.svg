@@ -1,0 +1,15 @@
+<svg class="fp-illustration" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <rect class="fp-ill-surface" x="40" y="24" width="240" height="192" rx="18"/>
+  <rect class="fp-ill-ink" x="62" y="52" width="92" height="9" rx="4.5"/>
+  <rect class="fp-ill-green" x="214" y="44" width="44" height="26" rx="13"/>
+  <circle class="fp-ill-bg" cx="245" cy="57" r="10"/>
+  <path class="fp-ill-line" d="M62 86h196"/>
+  <rect class="fp-ill-ink" x="62" y="106" width="70" height="9" rx="4.5"/>
+  <rect class="fp-ill-muted" x="214" y="98" width="44" height="26" rx="13"/>
+  <circle class="fp-ill-bg" cx="227" cy="111" r="10"/>
+  <path class="fp-ill-line" d="M62 140h196"/>
+  <rect class="fp-ill-ink" x="62" y="160" width="110" height="9" rx="4.5"/>
+  <rect class="fp-ill-muted" x="62" y="186" width="196" height="6" rx="3"/>
+  <rect class="fp-ill-orange" x="62" y="186" width="128" height="6" rx="3"/>
+  <circle class="fp-ill-bg fp-ill-knob" cx="190" cy="189" r="10"/>
+</svg>

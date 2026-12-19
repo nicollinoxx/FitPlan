@@ -1,30 +1,38 @@
-<div id="<%= dom_id(request) %>" class="d-flex align-items-center justify-content-between rounded border-start
-  border-2 border-<%= sheet_color(request.sheet) %> p-2 mb-1 bg-body-tertiary shadow-sm position-relative">
+<% sheet = request.sheet %>
 
-  <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-    <i class="bi bi-file-earmark-spreadsheet-fill text-body-secondary flex-shrink-0"></i>
-    <span class="text-truncate"><%= request.sheet.name %></span>
-    <small class="badge flex-shrink-0 <%= sheet_type_badge_class(request.sheet) %>">
-      <%= t request.sheet.sheet_type %>
-    </small>
-    <%= link_to preview_content_sheets_request_path(request), data: { turbo_frame: "_top" }, class: "stretched-link" do %>
-      <span class="visually-hidden"><%= request.sheet.name %></span>
-    <% end %>
+<article id="<%= dom_id(request) %>" class="fp-surface fp-sheet fp-sheet-<%= sheet_color(sheet) %>">
+  <span class="fp-icon-tile">
+    <%= icon sheet_icon(sheet), role: "img", aria: { label: sheet_type_label(sheet) } %>
+  </span>
+
+  <div class="flex-grow-1 min-w-0">
+    <h2 class="fp-sheet-name" title="<%= sheet.name %>">
+      <%= link_to sheet.name, preview_content_sheets_request_path(request), data: { turbo_frame: "_top" }, class: "stretched-link text-reset text-decoration-none" %>
+    </h2>
+
+    <p class="fp-sheet-meta">
+      <% if request.pending? %>
+        <span class="fp-sheet-meta-done"><%= icon "hourglass-split" %><%= t('sheets.requests.request.pending') %></span>
+      <% else %>
+        <span class="text-success"><%= icon "arrow-repeat" %><%= t('request.processing') %></span>
+      <% end %>
+      <span><%= icon "eye" %><%= t('sheets.requests.request.preview') %></span>
+    </p>
   </div>
 
-  <div class="d-flex gap-2 flex-shrink-0 ms-2 position-relative z-2">
-    <% if request.pending? && request.receiver? %>
-      <%= button_to sheets_request_path(request, filter: params[:filter]), method: :patch, class: "btn btn-success btn-sm", data: { turbo_confirm: t('message_destroy') } do %>
-        <i class="bi bi-check2"></i>
-      <% end %>
-    <% end %>
-
+  <div class="fp-sheet-actions d-flex gap-1">
     <% if request.pending? %>
-      <%= button_to sheets_request_path(request, filter: params[:filter]), method: :delete, class: "btn btn-danger btn-sm", data: { turbo_confirm: t('message_destroy') } do %>
-        <i class="bi bi-x-lg"></i>
+      <%= button_to sheets_request_path(request, filter: params[:filter]), method: :delete, class: "btn btn-link text-danger fp-icon-btn",
+            title: t('sheets.requests.request.reject'), aria: { label: t('sheets.requests.request.reject') }, data: { turbo_confirm: t('message_destroy') } do %>
+        <%= icon "x-lg" %>
       <% end %>
-    <% else %>
-      <span class="badge bg-success-subtle text-success fw-semibold"><%= t('request.processing') %></span>
+    <% end %>
+
+    <% if request.pending? && request.receiver? %>
+      <%= button_to sheets_request_path(request, filter: params[:filter]), method: :patch, class: "btn btn-success fp-icon-btn",
+            title: t('sheets.requests.request.accept'), aria: { label: t('sheets.requests.request.accept') }, data: { turbo_confirm: t('message_destroy') } do %>
+        <%= icon "check-lg" %>
+      <% end %>
     <% end %>
   </div>
-</div>
+</article>

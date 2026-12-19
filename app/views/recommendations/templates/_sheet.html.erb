@@ -1,10 +1,19 @@
 <template data-recommendations--generate-target="sheetTemplate">
   <div class="mb-4">
-    <div class="bg-body-tertiary border-start border-2 rounded shadow-sm px-2 py-2 mb-2" data-field="header">
-      <h3 class="h6 mb-0 fw-semibold" data-field="name"></h3>
-      <p class="mb-0 text-muted small" data-field="description"></p>
-    </div>
+    <header class="fp-surface fp-sheet mb-3" data-field="header">
+      <span class="fp-icon-tile">
+        <i class="bi bi-heart-pulse" data-show-for="workout" aria-hidden="true"></i>
+        <i class="bi bi-egg-fried" data-show-for="diet" aria-hidden="true"></i>
+      </span>
 
-    <div class="row" data-field="items"></div>
+      <div class="flex-grow-1 min-w-0">
+        <h3 class="fp-sheet-name" data-field="name"></h3>
+        <p class="fp-sheet-meta"><span class="fp-sheet-meta-text" data-field="description"></span></p>
+      </div>
+
+      <span class="fp-rec-new"><%= icon "stars" %></span>
+    </header>
+
+    <div class="row g-3" data-field="items"></div>
   </div>
 </template>

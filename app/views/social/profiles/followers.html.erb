@@ -1,13 +1,11 @@
-<% content_for :title, t('.title') %>
-
-<h1 class="mb-4">
-  <%= link_to profile_action_link(@profile), class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i> <%= t('.title') %>
-  <% end %>
-</h1>
+<%= page_header t(".title"), back: profile_action_link(@profile) %>
 
 <%= turbo_frame_tag :profiles do %>
-  <div class="row">
+  <% if @follows.empty? %>
+    <%= empty_state "people", t(".empty") %>
+  <% end %>
+
+  <div class="row g-2 g-md-3">
     <% @follows.each do |follow| %>
       <%= render 'shared/profile', profile: follow.follower, unseen: follow.seen_at.nil? %>
     <% end %>

@@ -305,8 +305,8 @@ en:
 
 
   #healthy_metric------------------------------------
-  height: 'Height (cm)'
-  weight: 'Weight (kg)'
+  height: 'Height'
+  weight: 'Weight'
   age:    'Age'
   gender: 'Gender'
   imc:    'BMI'
@@ -322,6 +322,53 @@ en:
       title: 'Edit Body Metrics'
     show:
       title: 'Body Metrics'
+      years: 'years'
+      empty: 'Add your height and weight to see your BMI; with birth date and gender we also work out your BMR.'
+      fill: 'Fill in metrics'
+      complete: 'Complete'
+    imc:
+      title: 'Body mass index'
+      table: 'WHO classification for adults'
+      current: 'You are here'
+      scale: 'BMI %{value} on the scale, range %{class}'
+      below: 'below %{value}'
+      between: '%{from} to %{to}'
+      above: '%{value} or more'
+      minor: 'Under 18, BMI is read by age and sex percentiles; this table is for adults.'
+      muscle: 'BMI does not tell muscle from fat: people who strength train can land above normal with little body fat.'
+      missing: 'Add your height and weight to work out your BMI.'
+      classes:
+        underweight: 'Underweight'
+        normal: 'Normal weight'
+        overweight: 'Overweight'
+        obesity_1: 'Obesity class I'
+        obesity_2: 'Obesity class II'
+        obesity_3: 'Obesity class III'
+    tmb:
+      title: 'Basal metabolic rate'
+      rest: 'What your body burns in a day at rest.'
+      activity: 'How much do you move?'
+      daily: 'Estimated daily expenditure'
+      per_day: 'kcal/day'
+      goals:
+        lose_weight: 'Lose weight'
+        maintain_weight: 'Maintain weight'
+        gain_muscle: 'Gain muscle'
+      hints:
+        lose_weight: '−500 kcal, about 0.5 kg a week'
+        maintain_weight: 'the same as you burn'
+        gain_muscle: '+300 kcal, a moderate surplus'
+      floor: 'The weight loss target was held at your BMR: eating less than that without supervision is not advised.'
+      missing: 'Add your birth date and gender to work out your BMR.'
+    method:
+      title: 'How we calculate'
+      imc: 'BMI = weight ÷ height². World Health Organization ranges for adults.'
+      tmb: 'BMR from the Mifflin-St Jeor equation; daily expenditure multiplies it by an activity factor, from 1.2 (sedentary) to 1.725 (very active).'
+      disclaimer: 'These are estimates to guide you. For a personal plan, see a dietitian or doctor.'
+    form:
+      birth_date: 'Birth date'
+      unspecified: 'Prefer not to say'
+      hint: 'Height and weight give your BMI. Birth date and gender complete your BMR.'
 
   #welcome------------------------------------
   open_router:
@@ -610,6 +657,9 @@ en:
 
   #identity----------------------------
   identity:
+    healthy_metrics:
+      form:
+        error_message_form: 'prevented these metrics from being saved:'
     settings:
       show:
         title:                    'Settings'

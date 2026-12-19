@@ -20,3 +20,17 @@ finisher:
   password_digest: <%= BCrypt::Password.create("Secret1*3*5*") %>
   handle: "finisher"
   verified: true
+
+incomplete_metrics:
+  name: "incomplete_metrics"
+  email: incomplete@hotmail.com
+  password_digest: <%= BCrypt::Password.create("Secret1*3*5*") %>
+  handle: "1235"
+  verified: true
+
+blank_metrics:
+  name: "blank_metrics"
+  email: blank@hotmail.com
+  password_digest: <%= BCrypt::Password.create("Secret1*3*5*") %>
+  handle: "1236"
+  verified: true

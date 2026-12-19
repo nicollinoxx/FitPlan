@@ -1453,3 +1453,164 @@ a.fp-list-row, button.fp-list-row {
 .fp-flash { top: .5rem; }
 .fp-progress-sm { height: 8px; }
 .fp-progress-md { height: 10px; }
+
+.fp-health {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+
+  > .fp-label { margin: 0; }
+}
+
+.fp-health-text { font-size: 1.125rem !important; font-stretch: 100%; font-weight: 700; }
+
+.fp-health-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .5rem;
+
+  .fp-unit { margin-inline-start: 0; }
+}
+
+.fp-health-lead { margin: -.5rem 0 0; font-size: .875rem; color: var(--bs-secondary-color); }
+
+.fp-health-note {
+  display: flex;
+  gap: .5rem;
+  margin: 0;
+  font-size: .8125rem;
+  color: var(--bs-secondary-color);
+
+  .bi { flex-shrink: 0; margin-top: .125rem; }
+}
+
+.fp-health-missing { margin: 0; color: var(--bs-secondary-color); }
+
+.fp-health-form { max-width: 36rem; padding: 1.25rem; }
+
+.fp-imc-underweight { --fp-imc: #3b9fd8; --fp-imc-ink: #000; }
+.fp-imc-normal      { --fp-imc: var(--bs-success); --fp-imc-ink: #000; }
+.fp-imc-overweight  { --fp-imc: #f2c230; --fp-imc-ink: #000; }
+.fp-imc-obesity_1   { --fp-imc: var(--bs-orange); --fp-imc-ink: #000; }
+.fp-imc-obesity_2   { --fp-imc: #e03131; --fp-imc-ink: #fff; }
+.fp-imc-obesity_3   { --fp-imc: #a61e4d; --fp-imc-ink: #fff; }
+
+.fp-imc-badge {
+  align-self: center;
+  margin-inline-start: auto;
+  padding: .25rem .625rem;
+  border-radius: var(--bs-border-radius-pill);
+  background-color: var(--fp-imc);
+  color: var(--fp-imc-ink);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+
+.fp-imc-scale { position: relative; padding: .375rem 0; }
+
+.fp-imc-track {
+  display: flex;
+  gap: 2px;
+  height: .5rem;
+
+  span { background-color: var(--fp-imc); }
+  span:first-child { border-radius: 4px 0 0 4px; }
+  span:last-child { border-radius: 0 4px 4px 0; }
+}
+
+.fp-imc-marker {
+  position: absolute;
+  top: 0;
+  width: .25rem;
+  height: 1.25rem;
+  margin-inline-start: -.125rem;
+  border-radius: 2px;
+  background-color: var(--bs-body-color);
+  box-shadow: 0 0 0 2px var(--bs-tertiary-bg);
+}
+
+.fp-imc-table {
+  width: 100%;
+  font-size: .875rem;
+
+  caption { caption-side: top; padding: 0 0 .375rem; font-size: .8125rem; color: var(--bs-secondary-color); }
+
+  th, td { padding: .4375rem .5rem; border-top: 1px solid var(--fp-hairline); }
+  th { font-weight: 500; }
+  .fp-imc-name { display: inline-flex; align-items: center; gap: .5rem; }
+  td { text-align: end; color: var(--bs-secondary-color); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  border-collapse: collapse;
+
+  tr.is-current {
+    background-color: var(--bs-secondary-bg);
+
+    th { font-weight: 700; }
+    td { color: var(--bs-body-color); font-weight: 600; }
+  }
+}
+
+.fp-imc-dot {
+  width: .625rem;
+  height: .625rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--fp-imc);
+}
+
+.fp-health-daily {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: 0 0 .75rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--fp-hairline);
+}
+
+.fp-goals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.fp-goal {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--fp-hairline);
+  border-radius: var(--bs-border-radius-lg);
+
+  small { font-size: .75rem; }
+}
+
+.fp-goal-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .625rem;
+  background-color: var(--fp-goal-bg);
+  color: var(--fp-goal-ink);
+}
+
+.fp-goal-lose_weight     { --fp-goal-bg: var(--bs-completed-orange-bg);  --fp-goal-ink: var(--fp-orange-ink); }
+.fp-goal-maintain_weight { --fp-goal-bg: var(--bs-secondary-bg);         --fp-goal-ink: var(--bs-body-color); }
+.fp-goal-gain_muscle     { --fp-goal-bg: var(--bs-completed-success-bg); --fp-goal-ink: var(--fp-green-ink); }
+
+.fp-goal-value {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  gap: .125rem;
+
+  .fp-score { font-size: 1.25rem; }
+}

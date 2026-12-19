@@ -58,4 +58,29 @@ class Identity::HealthyMetricsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
   end
+
+  test "show classifies the BMI" do
+    get identity_healthy_metric_url
+    assert_response :success
+    assert_includes response.body, I18n.t("healthy_metric.imc.classes.normal")
+  end
+
+  test "show suggests calories per goal" do
+    get identity_healthy_metric_url
+    assert_includes response.body, I18n.t("healthy_metric.tmb.goals.lose_weight")
+  end
+
+  test "show asks for birth date and gender when the BMR cannot be worked out" do
+    sign_in_as users(:incomplete_metrics)
+
+    get identity_healthy_metric_url
+    assert_includes response.body, I18n.t("healthy_metric.tmb.missing")
+  end
+
+  test "show invites to fill the metrics when none is set" do
+    sign_in_as users(:blank_metrics)
+
+    get identity_healthy_metric_url
+    assert_includes response.body, edit_identity_healthy_metric_path
+  end
 end

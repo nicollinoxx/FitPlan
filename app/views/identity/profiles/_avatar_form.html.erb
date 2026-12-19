@@ -1,43 +1,44 @@
-<div data-controller="upload-preview" class="text-center">
-  <%= form_with url: identity_avatar_path, method: :patch do |form| %>
-    <div class="d-flex justify-content-center align-items-center gap-3 mb-1">
-      <div class="position-relative">
-        <%= form.label :avatar, class: "d-inline-block", style: "cursor: pointer;" do %>
-          <div class="rounded-circle border border-2 bg-secondary-subtle overflow-hidden position-relative d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
-            <% if @user.avatar.attached? %>
-              <%= image_tag @user.avatar,
-                  class: "w-100 h-100 object-fit-cover position-absolute top-0 start-0",
-                  alt: t("identity.avatars.show.title"),
-                  data: { "upload-preview-target": "preview" } %>
-            <% else %>
-              <i class="bi bi-person-fill text-secondary" style="font-size: 2.5rem;"></i>
-              <img class="w-100 h-100 object-fit-cover position-absolute top-0 start-0" data-upload-preview-target="preview" alt="" hidden>
-            <% end %>
-          </div>
-
-          <div class="btn btn-secondary btn-sm rounded-circle position-absolute bottom-0 start-0">
-            <i class="bi bi-camera-fill"></i>
-          </div>
-        <% end %>
-
+<%= form_with url: identity_avatar_path, method: :patch, data: { controller: "upload-preview" }, class: "m-0" do |form| %>
+  <div class="fp-avatar-edit dropdown">
+    <button type="button" class="fp-avatar-trigger" data-bs-toggle="dropdown" aria-expanded="false"
+            aria-label="<%= t("identity.profiles.show.photo_options") %>">
+      <span class="fp-avatar-xl">
         <% if @user.avatar.attached? %>
-          <%= link_to identity_avatar_path, class: "btn btn-danger btn-sm rounded-circle position-absolute bottom-0 end-0",
-              data: { turbo_method: :delete, turbo_confirm: t("message_destroy"), "upload-preview-target": "removeButton" } do %>
-            <i class="bi bi-trash3"></i>
-          <% end %>
+          <%= image_tag @user.avatar, class: "w-100 h-100 object-fit-cover position-absolute top-0 start-0",
+                alt: t("identity.avatars.show.title"), data: { "upload-preview-target": "preview" } %>
+        <% else %>
+          <%= icon "person-fill" %>
+          <img class="w-100 h-100 object-fit-cover position-absolute top-0 start-0" data-upload-preview-target="preview" alt="" hidden>
         <% end %>
+      </span>
+      <span class="fp-avatar-action is-end btn btn-secondary" aria-hidden="true"><%= icon "camera-fill" %></span>
+    </button>
 
-        <button type="submit" class="btn btn-success btn-sm rounded-circle position-absolute bottom-0 end-0" data-upload-preview-target="saveButton" hidden>
-          <i class="bi bi-check-lg"></i>
-        </button>
-      </div>
-    </div>
+    <ul class="dropdown-menu">
+      <li>
+        <label for="avatar_file" class="dropdown-item d-flex align-items-center gap-2" role="button">
+          <%= icon "image" %>
+          <%= @user.avatar.attached? ? t("identity.profiles.show.change_photo") : t("identity.profiles.show.add_photo") %>
+        </label>
+      </li>
+      <% if @user.avatar.attached? %>
+        <li>
+          <%= link_to identity_avatar_path, class: "dropdown-item d-flex align-items-center gap-2 text-danger",
+                data: { turbo_method: :delete, turbo_confirm: t("message_destroy"), "upload-preview-target": "removeButton" } do %>
+            <%= icon "trash3" %><%= t("identity.profiles.show.remove_photo") %>
+          <% end %>
+        </li>
+      <% end %>
+      <li><hr class="dropdown-divider"></li>
+      <li><span class="dropdown-item-text small text-body-secondary text-nowrap"><%= t("identity.avatars.form.supported_files") %></span></li>
+    </ul>
 
-    <div class="mb-3">
-      <%= form.file_field :avatar, accept: 'image/png, image/jpeg, image/jpg', class: "d-none",
+    <button type="submit" class="btn btn-success fp-avatar-action is-end" data-upload-preview-target="saveButton"
+            title="<%= t("identity.profiles.show.save_photo") %>" aria-label="<%= t("identity.profiles.show.save_photo") %>" hidden>
+      <%= icon "check-lg" %>
+    </button>
+  </div>
+
+  <%= form.file_field :avatar, id: "avatar_file", accept: 'image/png, image/jpeg, image/jpg', class: "d-none",
         data: { controller: "size-validation", "upload-preview-target": "fileInput", action: "change->size-validation#validate change->upload-preview#preview" } %>
-
-      <small class="text-muted"><%= t("identity.avatars.form.supported_files") %></small>
-    </div>
-  <% end %>
-</div>
+<% end %>

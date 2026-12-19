@@ -1,0 +1,19 @@
+<svg class="fp-illustration" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <circle class="fp-ill-surface" cx="124" cy="124" r="92"/>
+  <g transform="rotate(-90 124 124)" fill="none" stroke-width="18" stroke-linecap="round">
+    <circle class="fp-ill-arc-protein" cx="124" cy="124" r="60" stroke-dasharray="102 377"/>
+    <circle class="fp-ill-arc-carbs" cx="124" cy="124" r="60" stroke-dasharray="168 377" stroke-dashoffset="-124"/>
+    <circle class="fp-ill-arc-fat" cx="124" cy="124" r="60" stroke-dasharray="62 377" stroke-dashoffset="-314"/>
+  </g>
+  <text class="fp-ill-score" x="124" y="128" font-size="28" text-anchor="middle">495</text>
+  <text class="fp-ill-unit" x="124" y="148" font-size="13" text-anchor="middle">kcal</text>
+  <rect class="fp-ill-surface fp-ill-float" x="214" y="34" width="92" height="104" rx="14"/>
+  <circle class="fp-ill-arc-protein-fill" cx="232" cy="60" r="5"/>
+  <rect class="fp-ill-muted" x="244" y="55" width="46" height="10" rx="5"/>
+  <circle class="fp-ill-arc-carbs-fill" cx="232" cy="86" r="5"/>
+  <rect class="fp-ill-muted" x="244" y="81" width="38" height="10" rx="5"/>
+  <circle class="fp-ill-arc-fat-fill" cx="232" cy="112" r="5"/>
+  <rect class="fp-ill-muted" x="244" y="107" width="28" height="10" rx="5"/>
+  <circle class="fp-ill-orange" cx="262" cy="188" r="28"/>
+  <path class="fp-ill-check" d="M250 188l8 8 16-16" stroke-width="5"/>
+</svg>

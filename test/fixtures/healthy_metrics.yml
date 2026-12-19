@@ -1,10 +1,48 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  height: '1.76'
-  weight: '71.6'
-  birth_date: '19/02/2000'
-  gender: 'male'
-  imc: 9.99
-  tmb: 9.99
+  height: 1.75
+  weight: 70
+  birth_date: <%= 20.years.ago.to_date - 1.day %>
+  gender: male
+  imc: 22.86
+  tmb: 1698.75
   user: lazaro_nixon
+
+minor:
+  height: 1.6
+  weight: 50
+  birth_date: <%= 15.years.ago.to_date %>
+  imc: 19.53
+  user: lazaro
+
+incomplete:
+  height: 1.75
+  weight: 70
+  imc: 22.86
+  user: incomplete_metrics
+
+blank:
+  user: blank_metrics
+
+underweight:
+  imc: 12.0
+  user: lazaro
+
+normal_floor:
+  imc: 18.5
+  user: lazaro
+
+overweight_floor:
+  imc: 25.0
+  user: lazaro
+
+obesity_1:
+  imc: 32.0
+  user: lazaro
+
+obesity_2:
+  imc: 37.0
+  user: lazaro
+
+obesity_3:
+  imc: 52.3
+  user: lazaro

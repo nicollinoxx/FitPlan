@@ -31,4 +31,21 @@ class Identity::ProfilesControllerTest < ActionDispatch::IntegrationTest
     patch identity_profile_url, params: { user: { handle: users(:lazaro).handle } }
     assert_response :unprocessable_entity
   end
+
+  test "the profile links to the account pages" do
+    get identity_profile_url
+
+    assert_response :success
+    [ edit_identity_profile_path, identity_healthy_metric_path, identity_settings_path ].each do |path|
+      assert_includes response.body, path
+    end
+  end
+
+  test "the settings and the sessions pages render" do
+    get identity_settings_url
+    assert_response :success
+
+    get sessions_url
+    assert_response :success
+  end
 end

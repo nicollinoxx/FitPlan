@@ -1,29 +1,27 @@
 <% unseen = local_assigns[:unseen] %>
 
-<div class="col-md-6 mb-3">
-  <%= link_to profile_action_link(profile), data: {turbo_frame: '_top'}, class: 'text-decoration-none' do %>
-    <div class="d-flex align-items-center justify-content-between p-3 bg-body-tertiary shadow-sm rounded border-start border-4 <%= unseen ? "border-warning" : "border-success" %>">
-      <div class="d-flex align-items-center gap-3 w-100">
-        <% avatar_border = unseen ? "border-warning" : "border-success-subtle" %>
+<div class="col-md-6 col-xxl-4">
+  <article class="fp-surface fp-person <%= 'is-new' if unseen %>">
+    <%= render 'shared/user_avatar', user: profile, classes: 'fp-avatar-lg' %>
 
-        <% if profile.avatar.attached? %>
-          <%= image_tag profile.avatar, class: "rounded-circle border #{avatar_border} border-3 object-fit-cover", size: 56 %>
-        <% else %>
-          <span class="d-inline-flex align-items-center justify-content-center rounded-circle border <%= avatar_border %> border-3"
-                style="width: 56px; height: 56px;">
-            <i class="bi bi-person-fill text-body"></i>
-          </span>
+    <div class="flex-grow-1 min-w-0">
+      <h2 class="fp-person-name">
+        <%= link_to profile.name, profile_action_link(profile), data: { turbo_frame: '_top' }, class: 'stretched-link text-reset text-decoration-none' %>
+      </h2>
+
+      <p class="fp-sheet-meta">
+        <% if unseen %>
+          <span class="fw-semibold text-warning-emphasis"><%= icon "person-plus-fill" %><%= t('social.profiles.followers.unseen') %></span>
         <% end %>
 
-        <div class="flex-grow-1 overflow-hidden min-w-0">
-          <h6 class="fw-semibold mb-1 text-truncate text-body"><%= profile.name %></h6>
-          <p class="text-muted small mb-0 text-truncate">@<%= profile.handle %></p>
+        <% if profile.current_streak.positive? %>
+          <span title="<%= t('rankings.summary.streak') %>"><%= icon "fire", class: "text-orange" %><%= t('rankings.streak_days', count: profile.current_streak) %></span>
+        <% end %>
 
-          <% if unseen %>
-            <p class="text-warning small mb-0 text-truncate"><%= t('social.profiles.followers.unseen') %></p>
-          <% end %>
-        </div>
-      </div>
+        <span class="fp-sheet-meta-text">@<%= profile.handle %></span>
+      </p>
     </div>
-  <% end %>
+
+    <%= icon "chevron-right", class: "text-body-secondary flex-shrink-0" %>
+  </article>
 </div>

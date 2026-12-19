@@ -1,0 +1,13 @@
+<% if record.errors.any? %>
+  <div class="alert alert-danger d-flex gap-2" role="alert">
+    <%= icon "exclamation-circle", class: "flex-shrink-0" %>
+    <div>
+      <p class="mb-1 fw-semibold"><%= pluralize(record.errors.count, t('error')) %> <%= message %></p>
+      <ul class="mb-0 ps-3">
+        <% record.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>

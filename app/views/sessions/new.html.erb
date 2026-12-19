@@ -1,69 +1,56 @@
-<% content_for(:title, t('.title')) %>
+<% content_for(:title, t(".title")) %>
 
 <div class="d-flex flex-column min-vh-100">
-  <h1 class="pb-2 pt-3 mt-md-5">
-    <%= link_to welcome_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-      <i class="bi bi-arrow-left-short"></i><%= t('back') %>
+  <p class="pt-4 mb-0">
+    <%= link_to welcome_path, class: "fp-back-link fw-semibold" do %>
+      <%= icon "chevron-left" %><%= t("back") %>
     <% end %>
-  </h1>
+  </p>
 
   <div class="d-flex align-items-center justify-content-center flex-grow-1">
     <div class="d-flex flex-column-reverse flex-md-row align-items-center gap-5 w-100">
-    <%= image_tag "undraw/mindfulness.svg", alt: "", class: "img-fluid" %>
+      <div class="d-none d-md-block flex-grow-1"><%= render "welcome/preview" %></div>
 
-    <div class="w-100 bg-body-tertiary border rounded p-4 shadow position-relative">
-      <div class="position-absolute top-0 end-0 m-2">
-        <%= render 'shared/language_dropdown' %>
-      </div>
+      <div class="fp-auth-card fp-surface rounded-4 p-4 p-md-5 position-relative">
+        <div class="position-absolute top-0 end-0 m-2"><%= render "shared/language_dropdown" %></div>
 
-      <h1 class="text-center fw-bold">
-        <%= image_tag 'logo.svg', alt: '', aria: { hidden: true }, class: 'img-fluid d-block mx-auto mb-1' %>
-        Fit<span class="text-success">Plan</span>
-      </h1>
+        <h1 class="d-flex align-items-center gap-2 mb-4">
+          <%= image_tag "logo.svg", alt: "", aria: { hidden: true }, height: 32, width: 32 %>
+          <span class="fp-wordmark fs-2">FitPlan</span>
+        </h1>
 
-      <%= form_with(url: sign_in_path, class: 'mb-4') do |form| %>
-        <div class="mb-4">
-          <%= form.label :email, class: 'form-label' %>
-          <%= form.email_field :email, value: params[:email_hint], required: true, autofocus: true, class: 'form-control', placeholder: t('.form.placeholder.email') %>
-        </div>
-
-        <div class="mb-3">
-          <div class="d-flex justify-content-between">
-            <%= form.label :password, t('.form.label.password'), class: 'form-label' %>
-            <%= link_to t('.link_forgot_password'), new_identity_password_reset_path, class: 'small' %>
+        <%= form_with url: sign_in_path, class: "mb-4" do |form| %>
+          <div class="mb-4">
+            <%= form.label :email, class: "form-label" %>
+            <%= form.email_field :email, value: params[:email_hint], required: true, autofocus: true, class: "form-control", placeholder: t(".form.placeholder.email") %>
           </div>
 
-          <div class="position-relative" data-controller="password-visibility">
-            <%= form.password_field :password, required: true, class: 'form-control pe-5', placeholder: "••••••••", data: { "password-visibility-target": "input" } %>
-            <button class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-2 text-body-secondary border-0" type="button" data-action="password-visibility#toggle" aria-label="<%= t('toggle_password_visibility') %>">
-              <i class="bi bi-eye" data-password-visibility-target="icon"></i>
-            </button>
+          <%= render "shared/password_field", form:, field: :password, label: t(".form.label.password"), autocomplete: "current-password",
+                aside: link_to(t(".link_forgot_password"), new_identity_password_reset_path, class: "small") %>
+
+          <div class="mb-3">
+            <%= form.submit t(".submit"), class: "btn btn-success w-100" %>
+          </div>
+        <% end %>
+
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-3 small text-body-secondary">
+            <hr class="flex-grow-1 my-0">
+            <%= t(".or") %>
+            <hr class="flex-grow-1 my-0">
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6"><%= social_sign_in_button "google_oauth2", "Google", icon: "google", code: @handoff %></div>
+            <div class="col-6"><%= social_sign_in_button "facebook", "Facebook", icon: "facebook", code: @handoff %></div>
           </div>
         </div>
 
-        <div class="mb-3">
-          <%= form.submit t(".submit"), class: 'btn btn-success w-100' %>
-        </div>
-      <% end %>
-
-      <div>
-        <div class="d-flex align-items-center gap-2 mb-3 small text-body-secondary">
-          <hr class="flex-grow-1 my-0">
-          <%= t('.or') %>
-          <hr class="flex-grow-1 my-0">
-        </div>
-
-        <div class="row g-2">
-          <div class="col-6"><%= social_sign_in_button "google_oauth2", "Google", icon: "google", code: @handoff %></div>
-          <div class="col-6"><%= social_sign_in_button "facebook", "Facebook", icon: "facebook", code: @handoff %></div>
+        <div class="mt-4 pt-3 border-top text-center">
+          <p class="mb-2 text-body-secondary small"><%= t(".section_signup") %></p>
+          <%= link_to t(".signup"), sign_up_path, class: "btn btn-outline-body w-100" %>
         </div>
       </div>
-
-      <div class="mt-4 pt-3 border-top text-center">
-        <p class="mb-1 text-muted"><%= t('.section_signup') %></p>
-        <%= link_to t('.signup'), sign_up_path, class: 'btn btn-orange w-100 text-white' %>
-      </div>
-    </div>
     </div>
   </div>
 </div>

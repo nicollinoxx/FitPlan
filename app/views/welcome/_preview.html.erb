@@ -1,0 +1,50 @@
+<div class="fp-preview" aria-hidden="true">
+  <div class="fp-surface fp-sheet fp-sheet-success is-done fp-preview-sheet">
+    <span class="fp-icon-tile"><%= icon "check-lg" %></span>
+    <div class="flex-grow-1 min-w-0">
+      <p class="fp-sheet-name"><%= t('welcome.preview.sheet') %></p>
+      <p class="fp-sheet-meta">
+        <span class="fp-sheet-meta-done"><%= icon "trophy-fill" %>1x <%= t('today') %></span>
+        <span><%= icon "list-check" %><%= t('sheets.sheet.exercises', count: 5) %></span>
+      </p>
+    </div>
+  </div>
+
+  <article class="fp-surface fp-workout fp-preview-workout">
+    <header class="fp-item-header">
+      <p class="h2 d-flex align-items-center gap-2">
+        <span class="fp-item-accent bg-success"></span><%= t('welcome.preview.exercise') %>
+      </p>
+      <span class="btn btn-success fp-icon-btn"><%= icon "check-lg" %></span>
+    </header>
+
+    <div class="fp-board">
+      <div>
+        <p class="fp-label mb-2"><%= icon "repeat" %> <%= t('series') %></p>
+        <span class="fp-score fp-score-lg">3</span>
+      </div>
+      <div>
+        <p class="fp-label mb-2"><%= icon "arrow-repeat" %> <%= t('repetitions') %></p>
+        <span class="fp-score fp-score-lg">10</span>
+      </div>
+      <div>
+        <p class="fp-label mb-2"><%= icon "speedometer" %> <%= t('charge') %></p>
+        <span class="fp-score fp-score-sm d-block pt-2">70kg</span>
+      </div>
+    </div>
+
+    <div class="fp-timer" data-running>
+      <span class="fp-label"><%= icon "stopwatch" %> <%= t('interval') %></span>
+      <span class="fp-score fp-score-md" data-workouts--timer-target="display">00:47</span>
+      <span class="btn btn-success fp-icon-btn rounded-circle"><%= icon "pause-fill", class: "fs-5" %></span>
+    </div>
+  </article>
+
+  <div class="fp-surface fp-preview-streak">
+    <%= icon "fire", class: "text-orange fs-3" %>
+    <span>
+      <span class="fp-score fp-score-md d-block">14</span>
+      <span class="small text-body-secondary"><%= t('welcome.preview.streak') %></span>
+    </span>
+  </div>
+</div>

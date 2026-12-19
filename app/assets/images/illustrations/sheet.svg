@@ -1,0 +1,26 @@
+<svg class="fp-illustration" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <g transform="translate(36 28)">
+    <rect class="fp-ill-surface" width="232" height="52" rx="14"/>
+    <rect class="fp-ill-green-soft" x="12" y="10" width="32" height="32" rx="9"/>
+    <rect class="fp-ill-ink" x="56" y="15" width="96" height="9" rx="4.5"/>
+    <rect class="fp-ill-muted" x="56" y="31" width="64" height="7" rx="3.5"/>
+    <rect class="fp-ill-green" x="192" y="12" width="28" height="28" rx="8"/>
+    <path class="fp-ill-check" d="M199 26l5 5 9-9"/>
+  </g>
+  <g transform="translate(36 92)">
+    <rect class="fp-ill-surface" width="232" height="52" rx="14"/>
+    <rect class="fp-ill-orange-soft" x="12" y="10" width="32" height="32" rx="9"/>
+    <rect class="fp-ill-ink" x="56" y="15" width="80" height="9" rx="4.5"/>
+    <rect class="fp-ill-muted" x="56" y="31" width="104" height="7" rx="3.5"/>
+    <rect class="fp-ill-orange" x="192" y="12" width="28" height="28" rx="8"/>
+    <path class="fp-ill-check" d="M199 26l5 5 9-9"/>
+  </g>
+  <g transform="translate(36 156)">
+    <rect class="fp-ill-done" width="232" height="52" rx="14"/>
+    <rect class="fp-ill-green" x="12" y="10" width="32" height="32" rx="9"/>
+    <rect class="fp-ill-ink" x="56" y="15" width="104" height="9" rx="4.5"/>
+    <rect class="fp-ill-bg" x="56" y="30" width="44" height="12" rx="6"/>
+    <circle class="fp-ill-trophy" cx="64" cy="36" r="3"/>
+    <text class="fp-ill-score" x="200" y="34" font-size="18">1×</text>
+  </g>
+</svg>

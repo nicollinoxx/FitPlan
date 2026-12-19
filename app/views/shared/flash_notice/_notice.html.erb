@@ -1,7 +1,8 @@
 <div class="container mt-1 mb-3 hide-on-mobile">
-  <div id="<%= "flash_notice_#{SecureRandom.hex(4)}" %>" class="alert alert-dark py-2 rounded mb-0 d-flex align-items-center gap-2" role="alert" data-controller="bridge--flash-message">
+  <div id="<%= "flash_notice_#{SecureRandom.hex(4)}" %>" class="alert alert-dark fp-toast py-2 ps-3 pe-2 mb-0 d-flex align-items-center gap-2" role="alert" data-controller="bridge--flash-message">
+    <%= icon "check-circle-fill", class: "text-success" %>
     <span class="flex-grow-1"><%= message %></span>
 
-    <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="alert" aria-label="Close"></button>
+    <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="alert" aria-label="<%= t('close', default: 'Close') %>"></button>
   </div>
 </div>

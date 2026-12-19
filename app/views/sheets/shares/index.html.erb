@@ -1,31 +1,29 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title") do %>
+  <%= link_to t("new"), new_sheets_share_path, data: { controller: "bridge--nav-button", bridge_title: t("new") }, class: "btn btn-success" %>
+<% end %>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-  <h1 class="mb-0 flex-grow-1 min-w-0"><%= t('.title') %></h1>
-  <%= link_to t('new'), new_sheets_share_path, data: { controller: "bridge--nav-button", bridge_title: t('new') }, class: 'btn btn-success flex-shrink-0' %>
-</div>
-
-<div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
+<div class="d-flex flex-column fp-page-fill">
   <%= turbo_frame_tag "sheet_shares" do %>
-    <div class="d-flex align-items-center justify-content-between mb-3 py-2">
-      <h5 class="text-success m-0"><%= params[:filter] == "sent" ? t('.filters.sent') : t('.filters.received') %></h5>
+    <% sent = params[:filter] == "sent" %>
 
-      <div class="ms-auto dropdown">
-        <button class="btn btn-sm btn-outline-body dropdown-toggle" type="button" data-bs-toggle="dropdown">
-          <i class="bi bi-funnel-fill"></i> <%= t('.filter') %>
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><%= link_to t('.filters.sent'),     sheets_shares_path(filter: 'sent'),     class: "dropdown-item #{'active' if params[:filter] == 'sent'}" %></li>
-          <li><%= link_to t('.filters.received'), sheets_shares_path(filter: 'received'), class: "dropdown-item #{'active' unless params[:filter] == 'sent'}" %></li>
-        </ul>
+    <nav class="fp-chips mb-3" aria-label="<%= t('.filter') %>">
+      <%= link_to sheets_shares_path(filter: 'received'), class: "fp-chip #{'active' unless sent}", aria: { current: ('page' unless sent) } do %>
+        <%= icon "inbox" %><%= t('.filters.received') %>
+      <% end %>
+      <%= link_to sheets_shares_path(filter: 'sent'), class: "fp-chip #{'active' if sent}", aria: { current: ('page' if sent) } do %>
+        <%= icon "send" %><%= t('.filters.sent') %>
+      <% end %>
+    </nav>
+
+    <% if @page.records.empty? %>
+      <%= empty_state sent ? "send" : "inbox", t(sent ? ".empty_sent" : ".empty_received") %>
+    <% else %>
+      <div id="paginables" class="row g-2 g-md-3 mb-3">
+        <%= render partial: 'sheets/shares/share', collection: @page.records, as: :share %>
+        <%= render 'shared/paginables/next_page_container', src: sheets_shares_path(@page.next_param, format: :turbo_stream) unless @page.last? %>
       </div>
-    </div>
-
-    <div id="paginables" class="row g-3 mb-3">
-      <%= render partial: 'sheets/shares/share', collection: @page.records, as: :share %>
-      <%= render 'shared/paginables/next_page_container', src: sheets_shares_path(@page.next_param, format: :turbo_stream) unless @page.last? %>
-    </div>
+    <% end %>
   <% end %>
 
-  <%= image_tag 'undraw/request_sent.svg', alt: '', class: 'img-fluid mt-auto ms-auto' %>
+  <%= illustration "share" %>
 </div>

@@ -1,20 +1,26 @@
-<div class="text-center mx-auto py-4" style="max-width: 32rem;" data-controller="hint refresh-on-return">
-  <i class="bi bi-stars text-success display-5"></i>
+<section class="fp-surface fp-rec-connect" data-controller="hint refresh-on-return">
+  <span class="fp-icon-tile fp-rec-connect-icon"><%= icon "stars" %></span>
 
-  <h2 class="h5 mt-2 d-flex align-items-center justify-content-center gap-2">
+  <h2 class="d-flex align-items-center justify-content-center gap-1">
     <%= t('.title') %>
 
-    <button type="button" class="btn btn-link btn-sm p-0 lh-1 text-body-secondary" aria-label="<%= t('.about') %>"
+    <button type="button" class="btn btn-link text-body-secondary fp-icon-btn" aria-label="<%= t('.about') %>" title="<%= t('.about') %>"
       data-action="hint#show" data-hint-title-param="<%= t('.about') %>" data-hint-body-param="<%= t('.summary') %>">
-      <i class="bi bi-info-circle"></i>
+      <%= icon "info-circle" %>
     </button>
   </h2>
 
-  <p class="text-muted"><%= t('.description') %></p>
+  <p class="text-body-secondary mb-4"><%= t('.description') %></p>
 
-  <%= link_to Current.user.open_router_authorize_url(callback_open_router_connection_url), class: "btn btn-success" do %>
-    <i class="bi bi-plug me-1"></i><%= t('.connect') %>
+  <ol class="fp-rec-steps">
+    <li><span class="fp-rec-step-icon"><%= icon "plug" %></span><%= t('.steps.connect') %></li>
+    <li><span class="fp-rec-step-icon"><%= icon "ui-checks" %></span><%= t('.steps.answer') %></li>
+    <li><span class="fp-rec-step-icon"><%= icon "check2-square" %></span><%= t('.steps.review') %></li>
+  </ol>
+
+  <%= link_to Current.user.open_router_authorize_url(callback_open_router_connection_url), class: "btn btn-success w-100" do %>
+    <%= icon "plug", class: "me-1" %><%= t('.connect') %>
   <% end %>
 
   <%= render "shared/hint_dialog" %>
-</div>
+</section>

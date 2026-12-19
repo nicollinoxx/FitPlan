@@ -1,5 +1,3 @@
-<% content_for(:title, t('.title')) %>
-
 <div data-controller="recommendations--generate"
      data-recommendations--generate-save-url-value="<%= @sheet ? polymorphic_path([ @sheet, :"#{@sheet.sheet_type}s_generation" ]) : sheets_generation_path %>"
      data-recommendations--generate-existing-value="<%= @sheet.present? %>"
@@ -9,32 +7,26 @@
      data-recommendations--generate-error-message-value="<%= t('alert.recommendation.failed') %>"
      data-recommendations--generate-model-error-message-value="<%= t('alert.recommendation.model_failed', model: '%{model}') %>">
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1>
-      <%= link_to @sheet ? sheet_diets_or_workouts_path(@sheet) : sheets_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-        <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-      <% end %>
-    </h1>
-
+  <%= page_header t(".title"), back: (@sheet ? sheet_diets_or_workouts_path(@sheet) : sheets_path) do %>
     <% if Current.user.open_router_connected? %>
       <button type="submit" form="recommendation_form" class="btn btn-success flex-shrink-0 d-none d-md-inline-block" data-recommendations--generate-target="submit">
         <%= render "generate_label" %>
       </button>
     <% end %>
-  </div>
+  <% end %>
 
-  <div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
+  <div class="d-flex flex-column fp-page-fill">
     <% if Current.user.open_router_connected? %>
       <%= render "form", sheet: @sheet, free_models: @free_models %>
     <% else %>
       <%= render "connect" %>
     <% end %>
 
-    <p class="text-body-secondary small mt-3 mb-0">
-      <i class="bi bi-info-circle me-1"></i>
-      <%= t('.disclaimer') %>
+    <p class="fp-rec-disclaimer">
+      <%= icon "shield-exclamation" %>
+      <span><%= t('.disclaimer') %></span>
     </p>
 
-    <%= image_tag 'undraw/chat_with_ai.svg', alt: '', class: 'img-fluid mt-auto ms-auto', style: 'width: 25rem;' %>
+    <%= illustration "ai" %>
   </div>
 </div>
