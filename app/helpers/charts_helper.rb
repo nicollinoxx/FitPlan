@@ -1,16 +1,21 @@
 module ChartsHelper
-  # Renders a Chartkick chart through the "chart" Stimulus controller, which
-  # holds the shared styling and redraws it when the color mode changes.
-  #
-  # `accents` names Bootstrap colors ("success", "orange"), one per series, so a
-  # chart asks for a place in the palette instead of for a literal color.
-  def chart_tag(type, data, accents: %w[success], height: "300px", **options)
-    tag.div style: "height: #{height}", data: {
-      controller: "chart",
-      chart_type_value: type,
-      chart_data_value: data.to_json,
-      chart_accents_value: accents.to_json,
-      chart_options_value: options.to_json
-    }
+  LineChart = Data.define(:labels, :series)
+
+  def line_chart_for(series)
+    keys = series.flat_map { |serie| serie[:data].keys }.uniq.sort
+    rows = series.map { |serie| { name: serie[:name], values: keys.map { |key| serie[:data].fetch(key, 0) } } }
+
+    LineChart.new(labels: keys, series: rows)
+  end
+
+  def bar_chart_for(data, accent:)
+    rows = data.to_a.sort_by { |_, value| -value.to_f }
+
+    { labels: rows.map(&:first), series: [ { name: "", values: rows.map(&:last), accent: } ] }
+  end
+
+  def chart_period_label(date, period)
+    format = { "day" => :chart_day, "week" => :chart_day, "year" => :chart_year }.fetch(period.to_s, :chart_month)
+    l(date.to_date, format: format)
   end
 end

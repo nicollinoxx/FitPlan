@@ -1,29 +1,23 @@
-<% content_for :title, t('.title') %>
-
-<div class="d-flex justify-content-between align-items-center">
-  <h1><%= t('.title') %></h1>
-
-  <%= link_to global_rankings_path, data: { controller: "bridge--nav-button", bridge_title: t('link_rankings') }, class: 'btn btn-sm btn-light border flex-shrink-0' do %>
-    <i class="bi bi-trophy me-1"></i> <%= t('link_rankings') %>
-  <% end %>
-</div>
+<%= page_header t(".title") do %>
+  <%= link_to icon_label("trophy", t("link_rankings"), class: "me-1"), global_rankings_path, data: { controller: "bridge--nav-button", bridge_title: t("link_rankings") }, class: "btn btn-outline-body" %>
+<% end %>
 
 <div data-controller="hint">
   <button class="btn btn-sm btn-outline-body w-100 d-md-none mt-3 mb-2" type="button"
     data-bs-toggle="collapse" data-bs-target="#dashboard_cards" aria-expanded="true" aria-controls="dashboard_cards">
-    <%= t('.summary') %> <i class="bi bi-chevron-up ms-1"></i>
+    <%= t('.summary') %> <%= icon "chevron-up", class: "ms-1" %>
   </button>
 
   <div id="dashboard_cards" class="collapse collapse-mobile show">
     <div class="row g-3 mb-3">
-      <%= render 'card', accent: 'orange',  title: t('.cards.imc'), hint: t('.hints.imc'), content: @healthy_metric&.imc ? "#{@healthy_metric.imc} kg/m²" : "-", icon: "bi bi-person-fill" %>
-      <%= render 'card', accent: 'orange',  title: t('.cards.tmb'), hint: t('.hints.tmb'), content: @healthy_metric&.tmb ? "#{@healthy_metric.tmb} kcal/dia" : "-", icon: "bi bi-lightning-charge-fill" %>
-      <%= render 'card', accent: 'orange',  title: t('.cards.total_calories'), hint: t('.hints.total_calories'), content: "#{@total_diet_calories} kcal", icon: "bi bi-fire" %>
-      <%= render 'card', accent: 'orange',  title: t('.cards.average_calories'), hint: t('.hints.average_calories'), content: "#{@average_diet_calories} kcal", icon: "bi bi-activity" %>
-      <%= render 'card', accent: 'success', title: t('.cards.completions_today'), hint: t('.hints.completions_today'), content: @total_completions_today, icon: "bi bi-check-circle" %>
-      <%= render 'card', accent: 'success', title: t('.cards.total_completions'), hint: t('.hints.total_completions'), content: @total_completions, icon: "bi bi-bar-chart" %>
-      <%= render 'card', accent: 'success', title: t('.cards.streak'), hint: t('.hints.streak'), content: "#{@streak} #{t('.cards.days')}", icon: "bi bi-trophy" %>
-      <%= render 'card', accent: 'success', title: t('.cards.best_day'), hint: t('.hints.best_day'), content: @best_day ? t("date.day_names")[@best_day] : "-", icon: "bi bi-star" %>
+      <%= render 'card', accent: 'orange',  title: t('.cards.imc'), hint: t('.hints.imc'), content: @healthy_metric&.imc || "–", unit: ("kg/m²" if @healthy_metric&.imc), glyph: "person" %>
+      <%= render 'card', accent: 'orange',  title: t('.cards.tmb'), hint: t('.hints.tmb'), content: @healthy_metric&.tmb || "–", unit: ("kcal/dia" if @healthy_metric&.tmb), glyph: "lightning-charge" %>
+      <%= render 'card', accent: 'orange',  title: t('.cards.total_calories'), hint: t('.hints.total_calories'), content: @total_diet_calories, unit: "kcal", glyph: "fire" %>
+      <%= render 'card', accent: 'orange',  title: t('.cards.average_calories'), hint: t('.hints.average_calories'), content: @average_diet_calories, unit: "kcal", glyph: "activity" %>
+      <%= render 'card', accent: 'success', title: t('.cards.completions_today'), hint: t('.hints.completions_today'), content: @total_completions_today, glyph: "check-circle" %>
+      <%= render 'card', accent: 'success', title: t('.cards.total_completions'), hint: t('.hints.total_completions'), content: @total_completions, glyph: "bar-chart" %>
+      <%= render 'card', accent: 'success', title: t('.cards.streak'), hint: t('.hints.streak'), content: @streak, unit: t('.cards.days'), glyph: "trophy" %>
+      <%= render 'card', accent: 'success', title: t('.cards.best_day'), hint: t('.hints.best_day'), content: @best_day ? t("date.day_names")[@best_day].delete_suffix("-feira") : "–", glyph: "star" %>
     </div>
   </div>
 
@@ -31,13 +25,13 @@
 </div>
 
 <% if @weekly_progress[:last_week] > 0 || @weekly_progress[:this_week] > 0 %>
-  <div class="bg-body-tertiary rounded border-bottom border-orange p-3 mb-3">
+  <div class="fp-surface p-3 mb-3">
     <div class="d-flex justify-content-between align-items-center mb-2 ">
-      <h6 class="mb-0"><i class="bi bi-bar-chart text-orange"></i> <%= t('.weekly_progress.title') %></h6>
+      <h2 class="h6 fw-semibold mb-0"><%= icon "bar-chart", class: "text-orange" %> <%= t('.weekly_progress.title') %></h2>
       <small class="text-muted"><%= @weekly_progress[:this_week] %> / <%= @weekly_progress[:last_week] %> <%= t('.weekly_progress.vs_last_week') %></small>
     </div>
     <p class="text-muted small mb-2"><%= t('.weekly_progress.description') %></p>
-    <div class="progress" style="height: 8px;">
+    <div class="fp-progress-sm progress">
       <div class="progress-bar bg-orange" style="width: 0"
         data-controller="progress" data-progress-percentage-value="<%= @weekly_progress[:percentage] %>"></div>
     </div>

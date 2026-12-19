@@ -69,7 +69,6 @@ gem "solid_cache"
 
 gem "geared_pagination"
 
-gem "chartkick"
 gem "groupdate"
 
 gem 'aws-sdk-s3'

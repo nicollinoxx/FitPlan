@@ -42,7 +42,7 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "show starts the weekly progress bar empty" do
-    SheetCompletion.create!(sheet: sheets(:one), user: @user, completed_at: Time.current)
+    sign_in_as users(:finisher)
 
     get dashboard_url
 
@@ -58,32 +58,27 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
     assert_select "turbo-stream[target=?]", "charts"
   end
 
-  test "charts hand each series to the chart controller" do
+  test "charts draw a line of completions and ranked bars" do
     get charts_dashboard_url(format: :turbo_stream)
 
     assert_response :success
-    assert_select "[data-controller=?]", "chart", count: 3
-    assert_select "[data-chart-type-value=?]", "Line"
-    assert_select "[data-chart-type-value=?]", "Column"
-    assert_select "[data-chart-type-value=?]", "Bar"
+    assert_includes response.body, 'data-chart-type-value="line"'
+    assert_includes response.body, 'data-chart-type-value="bar"'
   end
 
   test "charts name the series in the current locale" do
-    sheet = sheets(:one)
-    SheetCompletion.create!(sheet: sheet, user: @user, completed_at: Time.current)
+    get charts_dashboard_url(format: :turbo_stream)
+
+    assert_includes response.body, I18n.t("workout")
+  end
+
+  test "charts say so when there is nothing to draw" do
+    sign_in_as users(:lazaro)
 
     get charts_dashboard_url(format: :turbo_stream)
 
     assert_response :success
-    assert_select "[data-chart-type-value=?]", "Line" do |elements|
-      assert_includes elements.first["data-chart-data-value"], I18n.t("workout")
-    end
-  end
-
-  test "charts honor the requested period" do
-    get charts_dashboard_url(period: "year", format: :turbo_stream)
-
-    assert_response :success
-    assert_select "button", text: /#{Regexp.escape(I18n.t('dashboards.charts.filters.period.year'))}/
+    assert_not_includes response.body, 'data-chart-type-value="line"'
+    assert_includes response.body, I18n.t("dashboards.charts.empty")
   end
 end

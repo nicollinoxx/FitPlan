@@ -1,19 +1,18 @@
-<div class="col-12 col-sm-6 col-md-3">
-  <div class="hover-zoom-sm h-100 rounded p-3 bg-body-tertiary border-bottom border-2 border-<%= accent %>">
-    <div class="d-flex align-items-center gap-2 mb-2">
-      <span class="d-inline-flex align-items-center justify-content-center rounded bg-<%= accent %>-subtle" style="width: 2rem; height: 2rem;">
-        <i class="<%= icon %> text-<%= accent %>"></i>
-      </span>
+<%# locals: (accent:, title:, hint:, content:, glyph:, unit: nil) %>
+<div class="col-6 col-md-3">
+  <div class="fp-surface fp-metric fp-metric-<%= accent %>">
+    <div class="d-flex align-items-start gap-2">
+      <h2 class="fp-label mb-0 flex-grow-1"><%= icon glyph %> <%= title %></h2>
 
-      <h2 class="h6 card-title mb-0 text-muted text-uppercase small"><%= title %></h2>
-
-      <button type="button" class="btn btn-link btn-sm p-0 ms-auto lh-1 text-body-secondary"
+      <button type="button" class="btn btn-link btn-sm p-0 lh-1 text-body-secondary"
         aria-label="<%= t('dashboards.show.about', title: title) %>"
         data-action="hint#show" data-hint-title-param="<%= title %>" data-hint-body-param="<%= hint %>">
-        <i class="bi bi-info-circle"></i>
+        <%= icon "info-circle" %>
       </button>
     </div>
 
-    <p class="fs-4 fw-semibold mb-0"><%= content %></p>
+    <p class="fp-metric-value mb-0 mt-auto">
+      <span class="fp-score"><%= score content %></span><%= tag.span(unit, class: "fp-unit") if unit %>
+    </p>
   </div>
 </div>
