@@ -25,8 +25,7 @@ class DietsTest < ApplicationSystemTestCase
   end
 
   test "should update Diet" do
-    visit sheet_diet_url(@sheet, @diet)
-    click_on t("edit"), match: :first
+    visit edit_sheet_diet_url(@sheet, @diet)
 
     fill_in :diet_meal, with: @diet.meal
     fill_in :diet_protein_g, with: @diet.protein_g
@@ -38,7 +37,7 @@ class DietsTest < ApplicationSystemTestCase
   end
 
   test "should destroy Diet" do
-    visit sheet_diet_url(@sheet, @diet)
+    visit edit_sheet_diet_url(@sheet, @diet)
     click_on t("destroy"), match: :first
     confirm_dialog
 

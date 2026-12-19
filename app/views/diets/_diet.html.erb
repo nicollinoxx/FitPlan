@@ -8,7 +8,7 @@
 
     <% unless readonly %>
       <div class="d-flex gap-1 flex-shrink-0">
-        <%= link_to sheet_diet_path(@sheet, diet), data: { turbo_frame: "_top" }, class: "btn btn-link text-body-secondary fp-icon-btn", title: t('edit'), aria: { label: t('edit') } do %>
+        <%= link_to edit_sheet_diet_path(@sheet, diet), data: { turbo_frame: "_top" }, class: "btn btn-link text-body-secondary fp-icon-btn", title: t('edit'), aria: { label: t('edit') } do %>
           <%= icon "pencil" %>
         <% end %>
 
@@ -20,6 +20,8 @@
   <% if diet.description.present? %>
     <div class="fp-diet-description px-3 mb-3 text-body-secondary"><%= diet.description %></div>
   <% end %>
+
+  <%= render 'diets/analyze', percentage: diet.percentage_of_calories unless diet.calories.zero? %>
 
   <div class="fp-board fp-board-4 mt-auto">
     <div>

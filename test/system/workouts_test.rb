@@ -26,8 +26,7 @@ class WorkoutsTest < ApplicationSystemTestCase
   end
 
   test "should update Workout" do
-    visit sheet_workout_url(@sheet, @workout)
-    click_on t("edit"), match: :first
+    visit edit_sheet_workout_url(@sheet, @workout)
 
     fill_in :workout_exercise, with: @workout.exercise
     fill_in :workout_repetitions, with: @workout.repetitions
@@ -39,7 +38,7 @@ class WorkoutsTest < ApplicationSystemTestCase
   end
 
   test "should destroy Workout" do
-    visit sheet_workout_url(@sheet, @workout)
+    visit edit_sheet_workout_url(@sheet, @workout)
     click_on t("destroy"), match: :first
     confirm_dialog
 

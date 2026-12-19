@@ -1,14 +1,11 @@
 class WorkoutsController < ApplicationController
   include SheetScoped
-  before_action :set_workout, only: %i[ show edit update destroy ]
+  before_action :set_workout, only: %i[ edit update destroy ]
   before_action :redirect_if_sheet_type_is_same_as_diet
 
   def index
     @workouts = @sheet.workouts.positioned
     @completions_by_workout_id = @sheet.completions_indexed_by_workout_id
-  end
-
-  def show
   end
 
   def new
@@ -22,7 +19,7 @@ class WorkoutsController < ApplicationController
     @workout = @sheet.workouts.build(workout_params)
 
     if @workout.save
-      refresh_or_redirect_to sheet_workout_url(@sheet, @workout), notice: I18n.t('notice.workout.create')
+      refresh_or_redirect_to sheet_workouts_url(@sheet), notice: I18n.t('notice.workout.create')
     else
       render :new, status: :unprocessable_entity
     end
@@ -30,7 +27,7 @@ class WorkoutsController < ApplicationController
 
   def update
     if @workout.update(workout_params)
-      refresh_or_redirect_to sheet_workout_url(@sheet, @workout), notice: I18n.t('notice.workout.update')
+      refresh_or_redirect_to sheet_workouts_url(@sheet), notice: I18n.t('notice.workout.update')
     else
       render :edit, status: :unprocessable_entity
     end

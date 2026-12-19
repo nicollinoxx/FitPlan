@@ -1,13 +1,16 @@
-<div class="fp-progress-md mt-3 progress p-0 overflow-hidden">
-  <div class="d-flex w-100">
-    <div class="bg-primary" style="flex: <%= @percentage[:protein] %>"></div>
-    <div class="bg-success" style="flex: <%= @percentage[:carbohydrate] %>"></div>
-    <div class="bg-warning" style="flex: <%= @percentage[:fat] %>"></div>
+<%# locals: (percentage:) %>
+<div class="px-3 mb-3">
+  <div class="fp-progress-sm progress p-0 overflow-hidden">
+    <div class="d-flex w-100">
+      <div class="bg-primary" style="flex: <%= percentage[:protein] %>"></div>
+      <div class="bg-success" style="flex: <%= percentage[:carbohydrate] %>"></div>
+      <div class="bg-warning" style="flex: <%= percentage[:fat] %>"></div>
+    </div>
   </div>
-</div>
 
-<div class="d-flex gap-2 small mb-3">
-  <span class="text-primary"><%= t("proteins") %>: <%= @percentage[:protein] %>%</span>
-  <span class="text-success"><%= t("carbohydrates") %>: <%= @percentage[:carbohydrate] %>%</span>
-  <span class="text-warning"><%= t("fats") %>: <%= @percentage[:fat] %>%</span>
+  <div class="d-flex gap-3 small mt-1">
+    <span class="text-primary"><%= percentage[:protein].round %>%</span>
+    <span class="text-success"><%= percentage[:carbohydrate].round %>%</span>
+    <span class="text-warning"><%= percentage[:fat].round %>%</span>
+  </div>
 </div>

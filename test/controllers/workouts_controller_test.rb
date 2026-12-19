@@ -22,12 +22,7 @@ class WorkoutsControllerTest < ActionDispatch::IntegrationTest
       post sheet_workouts_url(@sheet), params: { workout: { charge: @workout.charge, exercise: @workout.exercise, repetitions: @workout.repetitions, series: @workout.series } }
     end
 
-    assert_redirected_to sheet_workout_url(@sheet, Workout.last)
-  end
-
-  test "should show workout" do
-    get sheet_workout_url(@sheet, @workout)
-    assert_response :success
+    assert_redirected_to sheet_workouts_url(@sheet)
   end
 
   test "should get edit" do
@@ -37,7 +32,7 @@ class WorkoutsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update workout" do
     patch sheet_workout_url(@sheet, @workout), params: { workout: { charge: @workout.charge, exercise: @workout.exercise, repetitions: @workout.repetitions, series: @workout.series } }
-    assert_redirected_to sheet_workout_url(@sheet, @workout)
+    assert_redirected_to sheet_workouts_url(@sheet)
   end
 
   test "should destroy workout" do

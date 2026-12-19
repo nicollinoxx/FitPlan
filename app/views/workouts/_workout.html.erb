@@ -9,7 +9,7 @@
 
     <% unless readonly %>
       <div class="d-flex gap-1 flex-shrink-0">
-        <%= link_to sheet_workout_path(@sheet, workout), data: { turbo_frame: "_top" }, class: "btn btn-link text-body-secondary fp-icon-btn", title: t('edit'), aria: { label: t('edit') } do %>
+        <%= link_to edit_sheet_workout_path(@sheet, workout), data: { turbo_frame: "_top" }, class: "btn btn-link text-body-secondary fp-icon-btn", title: t('edit'), aria: { label: t('edit') } do %>
           <%= icon "pencil" %>
         <% end %>
 

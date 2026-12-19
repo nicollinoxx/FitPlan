@@ -239,8 +239,6 @@ en:
       reset:           'Reset rest'
       complete_series: 'Complete a set'
       reset_series:    'Restart sets'
-    show:
-      title:                'workout'
     edit:
       title:                'Edit workout'
     new:
@@ -278,8 +276,6 @@ en:
       title:                'New Diet'
     edit:
       title:                'Edit Diet'
-    show:
-      title:                'Diet'
     form:
       error_message_form:     'prohibited this diet from being saved:'
       label:

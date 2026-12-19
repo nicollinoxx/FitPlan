@@ -272,8 +272,6 @@ pt:
       reset:           'Zerar intervalo'
       complete_series: 'Concluir uma série'
       reset_series:    'Recomeçar séries'
-    show:
-      title:                'Treino'
     edit:
       title:                'Editar treino'
     new:
@@ -311,8 +309,6 @@ pt:
       title:                'Nova dieta'
     edit:
       title:                'Editar dieta'
-    show:
-      title:                'Dieta'
     form:
       error_message_form:     'impediram esta dieta de ser salva:'
       label:

@@ -22,12 +22,7 @@ class DietsControllerTest < ActionDispatch::IntegrationTest
       post sheet_diets_url(@sheet), params: { diet: { calories: @diet.calories, carbohydrate_g: @diet.carbohydrate_g, description: "my description", fat_g: @diet.fat_g, protein_g: @diet.protein_g, meal: @diet.meal } }
     end
 
-    assert_redirected_to sheet_diet_url(@sheet, Diet.last)
-  end
-
-  test "should show diet" do
-    get sheet_diet_url(@sheet, @diet)
-    assert_response :success
+    assert_redirected_to sheet_diets_url(@sheet)
   end
 
   test "should get edit" do
@@ -37,7 +32,7 @@ class DietsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update diet" do
     patch sheet_diet_url(@sheet, @diet), params: { diet: { calories: @diet.calories, carbohydrate_g: @diet.carbohydrate_g, description: "my description", fat_g: @diet.fat_g, protein_g: @diet.protein_g, meal: @diet.meal } }
-    assert_redirected_to sheet_diet_url(@sheet, @diet)
+    assert_redirected_to sheet_diets_url(@sheet)
   end
 
   test "should destroy diet" do
