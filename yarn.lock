@@ -2,6 +2,11 @@
 # yarn lockfile v1
 
 
+"@fontsource-variable/archivo@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/archivo/-/archivo-5.3.1.tgz#aa2c9bc25035c27a91a917248190ff6ea145990d"
+  integrity sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==
+
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
   resolved "https://registry.npmjs.org/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz"

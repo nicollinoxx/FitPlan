@@ -1,8 +1,6 @@
 import { BridgeComponent } from "@hotwired/hotwire-native-bridge"
 import { BridgeElement } from "@hotwired/hotwire-native-bridge"
 
-// Example
-// https://github.com/lazaronixon/strada-rails/wiki/Menu
 export default class extends BridgeComponent {
   static component = "menu"
   static targets = [ "title", "item" ]

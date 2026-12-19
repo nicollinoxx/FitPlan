@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html data-controller="theme">
+<html <%= tag.attributes(data: { controller: "theme", bs_theme: chosen_theme }) %>>
   <head>
     <title><%= content_for(:title || FitPlan) %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -18,18 +18,24 @@
     <% end %>
   </head>
 
-  <body <%= tag.attributes(data: { controller: "session-handoff", session_handoff_url_value: session_handoff_status_path }) if session_handoff_pending? %>>
-    <%= render 'layouts/navbar' if Current.user.present? %>
+  <body <%= tag.attributes(class: ("fp-has-nav" if web_navigation?), data: ({ controller: "session-handoff", session_handoff_url_value: session_handoff_status_path } if session_handoff_pending?)) %>>
+    <% if web_navigation? %>
+      <%= render 'layouts/navigation/navbar'  %>
+      <%= render 'layouts/navigation/sidebar' %>
+      <%= render 'layouts/navigation/menu'    %>
+    <% end %>
 
     <%= turbo_stream_from "user_notifications_#{Current.user.id}" if Current.user.present? %>
 
-    <div id="flash_container" class="position-sticky z-3" style="top: 8px;">
+    <div id="flash_container" class="position-sticky z-3" style="top: calc(var(--topbar-height, 0px) + .5rem);">
       <%= render 'shared/flash_notice/notice', message: notice if notice.present?%>
     </div>
 
-    <div class="container <%= 'mt-4' if turbo_native_app? %>">
+    <main class="container <%= 'mt-4' if turbo_native_app? %>">
       <%= yield %>
-    </div>
+    </main>
+
+    <%= render 'layouts/navigation/tabbar' if web_navigation? %>
 
     <%= render 'layouts/dialog' %>
   </body>

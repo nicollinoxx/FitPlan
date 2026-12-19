@@ -10,6 +10,8 @@ export default class extends Controller {
   static outlets = ["recommendations--diff"]
 
 connect() {
+    if (!this.hasFormTarget) return
+
     const stored = this.readRecommendation()
     if (!stored) return this.reset()
 
@@ -27,8 +29,6 @@ connect() {
     this.hintTargets.forEach(hint => hint.hidden = hint.dataset.choice !== choice)
   }
 
-  // The suggestion is made by a job and arrives on RecommendationChannel, so the
-  // page listens before it asks, and knows its answer by the token it sent.
   async generate() {
     const token = crypto.randomUUID()
     const data = new FormData(this.formTarget)
@@ -159,7 +159,6 @@ connect() {
     try {
       sessionStorage.setItem(this.recommendationStorageKey, JSON.stringify({ recommendation, savedAt: Date.now() }))
     } catch {
-      // The in-memory recommendation remains available if browser storage is disabled.
     }
   }
 
@@ -180,7 +179,6 @@ connect() {
     try {
       sessionStorage.removeItem(this.recommendationStorageKey)
     } catch {
-      // Ignore unavailable browser storage.
     }
   }
 
@@ -190,7 +188,8 @@ connect() {
     const color = sheet.sheet_type === "workout" ? "success" : "orange"
 
     header.hidden = this.existingValue
-    header.classList.add(`border-${color}`, `pulse-suggested-${color}`)
+    header.dataset.sheetType = sheet.sheet_type
+    header.classList.add(`fp-sheet-${color}`, `pulse-suggested-${color}`)
     this.fill(element, { name: sheet.name, description: sheet.description })
 
     const items = sheet.sheet_type === "workout"

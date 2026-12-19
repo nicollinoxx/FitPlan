@@ -1,0 +1,37 @@
+<%= link_to root_path, class: 'd-flex align-items-center gap-2 px-3 pb-4 text-decoration-none' do %>
+  <%= image_tag 'logo.svg', alt: '', height: 28, width: 28 %>
+  <span class="fp-wordmark">FitPlan</span>
+<% end %>
+
+<ul class="nav flex-column gap-1">
+  <li><%= render 'layouts/navigation/group' %></li>
+  <li><%= nav_link_to t('link_dashboard'), dashboard_path, section: :dashboard, glyph: 'bar-chart' %></li>
+  <li><%= nav_link_to t('link_rankings'), global_rankings_path, section: :rankings, glyph: 'trophy' %></li>
+  <li><%= nav_link_to t('link_profiles'), social_profiles_path, section: :profiles, glyph: 'people' %></li>
+</ul>
+
+<hr class="my-3">
+
+<ul class="nav flex-column gap-1">
+  <li><%= nav_link_to t('identity.settings.show.title'), identity_settings_path, section: :settings, glyph: 'gear' %></li>
+</ul>
+
+<div class="fp-sidebar-footer mt-auto">
+  <%= button_to session_path(Current.session), method: :delete, form: { class: 'm-0' },
+        class: 'nav-link fp-nav-link fp-nav-signout', data: { turbo_confirm: t('identity.profiles.show.logout_confirm') } do %>
+    <%= icon "box-arrow-right" %><span><%= t('logout') %></span>
+  <% end %>
+
+  <%= link_to identity_profile_path, class: ['fp-sidebar-user', ('active' if nav_section == :account)], aria: { current: ('page' if nav_section == :account) } do %>
+    <%= render 'layouts/avatar_image' %>
+    <span class="min-w-0 flex-grow-1">
+      <span class="d-block fw-semibold text-truncate"><%= Current.user.name.presence || Current.user.handle %></span>
+      <span class="d-block small text-body-secondary text-truncate">@<%= Current.user.handle %></span>
+    </span>
+    <span class="text-center flex-shrink-0" title="<%= t('dashboards.show.cards.streak') %>">
+      <span class="d-block fp-score fp-score-sm"><%= Current.user.current_streak %></span>
+      <%= icon "fire", class: "text-orange small" %>
+      <span class="visually-hidden"><%= t('dashboards.show.cards.streak') %></span>
+    </span>
+  <% end %>
+</div>

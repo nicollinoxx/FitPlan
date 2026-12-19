@@ -1,0 +1,14 @@
+<% in_group = nav_section.in?(%i[sheets recommendations shares]) %>
+<details class="fp-nav-group" <%= 'open' if in_group || cookies[:sidebar_sheets] != 'closed' %>
+         data-controller="nav-group" data-nav-group-name-value="sidebar_sheets" data-action="toggle->nav-group#remember">
+  <summary class="nav-link fp-nav-link <%= 'is-current' if in_group %>">
+    <%= icon "clipboard-data" %><span><%= t('nav_group_sheets') %></span>
+    <%= icon "chevron-down", class: "fp-nav-group-chevron" %>
+  </summary>
+
+  <ul class="nav flex-column gap-1 fp-nav-group-items">
+    <li><%= nav_link_to t('link_my_sheets'), sheets_path, section: :sheets, glyph: 'list-check' %></li>
+    <li><%= nav_link_to t('link_recommendations'), new_recommendation_path, section: :recommendations, glyph: 'stars' %></li>
+    <li><%= nav_link_to t('link_shares'), sheets_shares_path, section: :shares, glyph: 'inbox' %></li>
+  </ul>
+</details>

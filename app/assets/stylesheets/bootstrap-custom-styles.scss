@@ -108,7 +108,6 @@ $orange: #ff6b35;
   --bs-btn-active-border-color: var(--bs-body-color);
 }
 
-// Cor da opção marcada em grupos de .btn-check, igual ao filtro de planilhas.
 @each $name, $background, $color in (success, var(--bs-success), #000), (orange, var(--bs-orange), #000), (primary, var(--bs-primary), #fff) {
   .btn.btn-checked-#{$name} {
     --bs-btn-border-color: var(--bs-secondary);
@@ -147,7 +146,6 @@ $orange: #ff6b35;
 .pulse-success { animation: pulse-success 0.9s ease-out; }
 .pulse-orange  { animation: pulse-orange  0.9s ease-out; }
 
-// Usa outline porque .shadow-sm e .border-* travam box-shadow e border-color com !important.
 @each $name, $color in (success: $success, orange: $orange) {
   @keyframes pulse-suggested-#{$name} {
     0%   { outline: 2px solid #{rgba($color, 0.9)}; outline-offset: 0; }
@@ -162,8 +160,6 @@ turbo-frame[aria-busy="true"] {
   pointer-events: none;
   transition: opacity 0.15s ease-in;
 }
-// O resumo do painel recolhe no celular. A partir de md ele está sempre
-// aberto, independente de como o collapse ficou em uma tela menor.
 @media (min-width: 768px) {
   .collapse-mobile { display: block !important; }
 }

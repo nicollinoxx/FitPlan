@@ -63,7 +63,6 @@ export default class extends Controller {
     }
   }
 
-  // Mirrors Positionable so the cards keep matching the server after each move
   shiftPositions(list, item, from, to) {
     list.querySelectorAll("[data-sortable-position]").forEach(element => {
       let position = Number(element.dataset.sortablePosition)

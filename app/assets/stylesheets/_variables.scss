@@ -1,9 +1,30 @@
-// Contém apenas as variáveis do Bootstrap que queremos sobrescrever.
-// Deve ser importado ANTES do arquivo principal do Bootstrap.
 
 $success: #00FF87;
 
-// O item ativo de um dropdown vinha no azul padrão do Bootstrap, que não faz
-// parte da paleta. O verde é claro demais para texto branco, daí o preto.
 $dropdown-link-active-bg: $success;
 $dropdown-link-active-color: #000;
+
+$font-family-sans-serif: "Archivo Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-weight: 700;
+$btn-font-weight: 600;
+
+$body-bg: #f4f6f5;
+$body-color: #1a1f24;
+$body-secondary-color: rgba(#1a1f24, .68);
+$body-tertiary-bg: #ffffff;
+$border-color: #e1e5e3;
+
+$body-bg-dark: #0f1317;
+$body-color-dark: #e8ecea;
+$body-tertiary-bg-dark: #171c21;
+$border-color-dark: #262d33;
+
+$border-radius: .625rem;
+$border-radius-sm: .5rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.5rem;
+
+$input-btn-padding-y: .5rem;
+$input-btn-padding-x: 1rem;
+$btn-padding-y-sm: .375rem;
+$btn-padding-x-sm: .75rem;

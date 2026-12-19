@@ -1,0 +1,14 @@
+<%# locals: (title:, back:, back_label:, actions:, css:) %>
+<%= tag.header class: class_names("fp-page-header", css) do %>
+  <h1>
+    <% if back %>
+      <%= link_to back, class: "fp-back-link text-break", aria: { label: back_label } do %>
+        <%= icon "chevron-left", class: "flex-shrink-0" %><span><%= title %></span>
+      <% end %>
+    <% else %>
+      <%= title %>
+    <% end %>
+  </h1>
+
+  <%= tag.div actions, class: "d-flex gap-2 flex-shrink-0" if actions %>
+<% end %>
