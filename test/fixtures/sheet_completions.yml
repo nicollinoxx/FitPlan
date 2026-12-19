@@ -9,3 +9,8 @@ two_days_ago:
   sheet: one
   user: lazaro_nixon
   completed_at: <%= 2.days.ago %>
+
+today:
+  sheet: done_workout_sheet
+  user: finisher
+  completed_at: <%= Time.current %>

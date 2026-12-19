@@ -1,0 +1,31 @@
+<%# locals: (type:, labels:, series:, title:, unit: nil, height: "260px") %>
+<% if series.all? { |serie| serie[:values].all?(&:zero?) } %>
+  <p class="fp-chart-empty"><%= icon "graph-up" %><%= t("dashboards.charts.empty") %></p>
+<% else %>
+  <figure class="mb-0" data-controller="chart" data-chart-type-value="<%= type %>" data-chart-labels-value="<%= labels.to_json %>"
+          data-chart-series-value="<%= series.to_json %>" data-chart-unit-value="<%= unit %>">
+    <div style="height: <%= height %>"><canvas role="img" aria-label="<%= title %>" data-chart-target="canvas"></canvas></div>
+
+    <details class="fp-chart-table">
+      <summary><%= icon "table" %> <%= t("dashboards.charts.table") %></summary>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th scope="col"><%= t("dashboards.charts.period") %></th>
+              <% series.each do |serie| %><th scope="col" class="text-end"><%= serie[:name] %></th><% end %>
+            </tr>
+          </thead>
+          <tbody>
+            <% labels.each_with_index do |label, index| %>
+              <tr>
+                <th scope="row" class="fw-normal"><%= label %></th>
+                <% series.each do |serie| %><td class="text-end"><%= serie[:values][index] %></td><% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+<% end %>
