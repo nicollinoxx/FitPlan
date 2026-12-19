@@ -2,4 +2,4 @@
 
 <%= render "form", workout: @workout %>
 
-<%= button_to t('destroy'), sheet_workout_path(@sheet, @workout), method: :delete, data: { 'turbo-confirm': t('message_destroy') }, class: 'btn btn-outline-danger mt-3 mb-3' %>
+<%= button_to t('destroy'), sheet_workout_path(@sheet, @workout), method: :delete, data: { 'turbo-confirm': t('message_destroy') }, class: 'btn btn-outline-danger mt-2 mb-3' %>
