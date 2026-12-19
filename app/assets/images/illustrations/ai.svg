@@ -1,0 +1,19 @@
+<svg class="fp-illustration" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <path class="fp-ill-green" d="M74 20 Q74 52 106 52 Q74 52 74 84 Q74 52 42 52 Q74 52 74 20Z"/>
+  <path class="fp-ill-orange" d="M128 60 Q128 76 144 76 Q128 76 128 92 Q128 76 112 76 Q128 76 128 60Z"/>
+  <path class="fp-ill-ink" d="M44 100 Q44 110 54 110 Q44 110 44 120 Q44 110 34 110 Q44 110 44 100Z"/>
+  <g transform="translate(76 112)">
+    <rect class="fp-ill-surface fp-ill-float" width="220" height="52" rx="14"/>
+    <rect class="fp-ill-green-soft" x="12" y="10" width="32" height="32" rx="9"/>
+    <rect class="fp-ill-ink" x="56" y="15" width="100" height="9" rx="4.5"/>
+    <rect class="fp-ill-muted" x="56" y="31" width="70" height="7" rx="3.5"/>
+    <rect class="fp-ill-green" x="180" y="12" width="28" height="28" rx="8"/>
+    <path class="fp-ill-check" d="M194 18v16M186 26h16"/>
+  </g>
+  <g transform="translate(76 176)">
+    <rect class="fp-ill-dashed" width="220" height="52" rx="14"/>
+    <rect class="fp-ill-muted" x="12" y="10" width="32" height="32" rx="9"/>
+    <rect class="fp-ill-muted" x="56" y="15" width="120" height="9" rx="4.5"/>
+    <rect class="fp-ill-muted" x="56" y="31" width="48" height="7" rx="3.5"/>
+  </g>
+</svg>

@@ -1,71 +1,84 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title"), back: identity_profile_path, css: "fp-account" %>
 
-<h1 class="mb-3">
-  <%= link_to identity_profile_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
-
-<div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
-  <div class="mb-3">
-    <div class="mb-3">
-      <h2 class="h6 fw-bold mb-0 bg-body-secondary rounded p-2">
-        <i class="bi bi-gear me-2 text-primary"></i><%= t('.settings.title') %>
-      </h2>
-
-      <div class="list-group list-group-flush">
-        <%= link_to edit_password_path, class: "list-group-item list-group-item-action d-flex align-items-center" do %>
-          <i class="bi bi-key me-3 text-muted"></i><%= t('.settings.change_password') %>
+<div class="d-flex flex-column fp-page-fill">
+  <div class="fp-account">
+    <h2 class="d-block mt-0 mb-2 ms-1 small fw-semibold text-body-secondary"><%= t('.settings.title') %></h2>
+    <ul class="fp-list fp-list-plain">
+      <li>
+        <%= link_to edit_identity_email_path, class: 'fp-list-row' do %>
+          <span class="fp-icon-tile bg-body-secondary"><%= icon "envelope" %></span>
+          <span class="fp-list-text">
+            <span class="fp-list-title"><%= t('.settings.change_email') %></span>
+            <span class="fp-list-hint"><%= Current.user.email %></span>
+          </span>
+          <% unless Current.user.verified? %>
+            <span class="badge rounded-pill text-bg-warning flex-shrink-0"><%= t('.settings.unverified') %></span>
+          <% end %>
+          <%= icon "chevron-right", class: "fp-list-chevron" %>
         <% end %>
-        <%= link_to edit_identity_email_path, class: "list-group-item list-group-item-action d-flex align-items-center" do %>
-          <i class="bi bi-envelope me-3 text-muted"></i><%= t('.settings.change_email') %>
+      </li>
+      <li>
+        <%= link_to edit_password_path, class: 'fp-list-row' do %>
+          <span class="fp-icon-tile bg-body-secondary"><%= icon "key" %></span>
+          <span class="fp-list-text">
+            <span class="fp-list-title"><%= t('.settings.change_password') %></span>
+            <span class="fp-list-hint"><%= t('.settings.change_password_hint') %></span>
+          </span>
+          <%= icon "chevron-right", class: "fp-list-chevron" %>
         <% end %>
-      </div>
-    </div>
+      </li>
+    </ul>
 
-    <div class="mb-3">
-      <h3 class="h6 fw-bold mb-0 bg-body-secondary rounded p-2">
-        <i class="bi bi-sliders me-2 text-primary"></i><%= t('.preferences.title') %>
-      </h3>
-
-      <div class="list-group list-group-flush">
-        <div class="list-group-item d-flex align-items-center">
-          <i class="bi bi-translate me-3 text-muted"></i><%= t('.preferences.language') %>
-
-          <div class="dropdown ms-auto">
-            <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
-              <%= I18n.locale == :en ? t('languages.en') : t('languages.pt') %>
+    <h2 class="d-block mt-4 mb-2 ms-1 small fw-semibold text-body-secondary"><%= t('.preferences.title') %></h2>
+    <ul class="fp-list fp-list-plain">
+      <li class="fp-list-row fp-list-row-control">
+        <span class="fp-icon-tile bg-body-secondary"><%= icon "translate" %></span>
+        <span class="fp-list-text" id="settings-language">
+          <span class="fp-list-title"><%= t('.preferences.language') %></span>
+        </span>
+        <div class="fp-segmented" role="group" aria-labelledby="settings-language">
+          <% %i[pt en].each do |locale| %>
+            <%= button_to t("languages.#{locale}"), set_locale_path(locale), method: :patch,
+                  form: { data: { turbo_frame: "_top" } }, aria: { pressed: I18n.locale == locale } %>
+          <% end %>
+        </div>
+      </li>
+      <li class="fp-list-row fp-list-row-control">
+        <span class="fp-icon-tile bg-body-secondary"><%= icon "palette" %></span>
+        <span class="fp-list-text" id="settings-theme">
+          <span class="fp-list-title"><%= t('.preferences.color_scheme') %></span>
+        </span>
+        <div class="fp-segmented" role="group" aria-labelledby="settings-theme">
+          <% { light: 'sun', dark: 'moon-stars', system: 'circle-half' }.each do |theme, glyph| %>
+            <button type="button" aria-pressed="false" title="<%= t(".preferences.themes.#{theme}") %>" aria-label="<%= t(".preferences.themes.#{theme}") %>" data-theme-target="option" data-action="theme#choose" data-theme-theme-param="<%= theme %>">
+              <%= icon glyph %>
             </button>
-
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><%= button_to t('languages.en'), set_locale_path('en'), method: :patch, form: { data: { turbo_frame: "_top" } }, class: 'dropdown-item' %></li>
-              <li><%= button_to t('languages.pt'), set_locale_path('pt'), method: :patch, form: { data: { turbo_frame: "_top" } }, class: 'dropdown-item' %></li>
-            </ul>
-          </div>
+          <% end %>
         </div>
+      </li>
+    </ul>
 
-        <div class="list-group-item d-flex align-items-center">
-          <i class="bi bi-palette me-3 text-muted"></i><%= t('.preferences.color_scheme') %>
-
-          <div class="ms-auto">
-            <%= render "theme_switcher" %>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="mb-5">
-      <h3 class="h6 fw-bold mb-0 bg-body-secondary rounded p-2">
-        <i class="bi bi-pc-display me-2 text-primary"></i><%= t('.session.title') %>
-      </h3>
-
-      <div class="list-group list-group-flush rounded-bottom">
-        <%= link_to sessions_path, class: "list-group-item list-group-item-action d-flex align-items-center" do %>
-          <i class="bi bi-clock-history me-3 text-muted"></i><%= t('.session.collection_sessions') %>
+    <h2 class="d-block mt-4 mb-2 ms-1 small fw-semibold text-body-secondary"><%= t('.session.title') %></h2>
+    <ul class="fp-list fp-list-plain">
+      <li>
+        <%= link_to sessions_path, class: 'fp-list-row' do %>
+          <span class="fp-icon-tile bg-body-secondary"><%= icon "phone" %></span>
+          <span class="fp-list-text">
+            <span class="fp-list-title"><%= t('.session.collection_sessions') %></span>
+            <span class="fp-list-hint"><%= t('.session.count', count: Current.user.sessions.count) %></span>
+          </span>
+          <%= icon "chevron-right", class: "fp-list-chevron" %>
         <% end %>
-      </div>
-    </div>
+      </li>
+      <li>
+        <%= button_to session_path(Current.session), method: :delete, form: { class: 'm-0' },
+              class: 'fp-list-row fp-list-row-danger', data: { turbo_confirm: t('identity.profiles.show.logout_confirm') } do %>
+          <span class="fp-icon-tile"><%= icon "box-arrow-right" %></span>
+          <span class="fp-list-text"><span class="fp-list-title"><%= t('logout') %></span></span>
+        <% end %>
+      </li>
+    </ul>
   </div>
 
-  <%= image_tag 'undraw/personal-settings.svg', alt: '', class: 'img-fluid mt-auto ms-auto', style: 'width: 25rem;' %>
+  <%= illustration "settings" %>
 </div>

@@ -1,31 +1,35 @@
-<% content_for(:title, t('.title')) %>
 <% turbo_refreshes_with method: :morph, scroll: :preserve %>
 
-<h1 class="mb-3">
-  <%= link_to identity_settings_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
+<%= page_header t(".title"), back: identity_settings_path, css: "fp-account" %>
 
-<ul id="sessions" class="list-unstyled p-0 m-0">
+<p class="text-body-secondary mb-3 fp-account"><%= t('.hint') %></p>
+
+<ul id="sessions" class="fp-account list-unstyled d-flex flex-column gap-2 p-0 m-0">
   <% @sessions.each do |session| %>
-    <li class="bg-body-tertiary rounded p-2 mb-3 shadow-sm" id="<%= dom_id session %>">
-      <p class="my-1">
-        <strong><%= t('.user_agent') %></strong>
-        <%= session.user_agent %>
-      </p>
+    <% device = session_device(session.user_agent) %>
+    <% current = session == Current.session %>
+    <li class="fp-surface fp-session <%= 'is-current' if current %>" id="<%= dom_id session %>">
+      <span class="fp-icon-tile <%= current ? 'bg-completed-success text-success' : 'bg-body-secondary' %>">
+        <%= icon device[:icon] %>
+      </span>
 
-      <p class="my-1">
-        <strong><%= t('.ip_address') %></strong>
-        <%= session.ip_address %>
-      </p>
+      <div class="min-w-0 flex-grow-1">
+        <p class="fp-person-name m-0" title="<%= session.user_agent %>">
+          <%= device[:name] %>
+          <% if current %><span class="badge rounded-pill text-bg-success ms-1 align-middle"><%= t('.current') %></span><% end %>
+        </p>
+        <p class="fp-sheet-meta flex-wrap row-gap-1">
+          <span><%= icon "clock" %><time datetime="<%= session.created_at.iso8601 %>"><%= t('.created', time: l(session.created_at, format: :long)) %></time></span>
+          <span><%= icon "globe2" %><%= session.ip_address %></span>
+        </p>
+      </div>
 
-      <p class="my-1">
-        <strong><%= t('.created_at') %></strong>
-        <%= session.created_at %>
-      </p>
-
-      <%= button_to t('destroy'), session, method: :delete, data: { turbo_confirm: t("message_destroy")}, class: 'btn btn-danger mt-2' %>
+      <%= button_to session, method: :delete, form: { class: 'm-0' },
+            class: 'btn btn-link text-danger fp-icon-btn', title: current ? t('logout') : t('.end'),
+            aria: { label: current ? t('logout') : t('.end') },
+            data: { turbo_confirm: current ? t('identity.profiles.show.logout_confirm') : t('.end_confirm') } do %>
+        <i class="bi <%= current ? 'bi-box-arrow-right' : 'bi-x-lg' %>" aria-hidden="true"></i>
+      <% end %>
     </li>
   <% end %>
 </ul>

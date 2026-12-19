@@ -1,31 +1,34 @@
 <template data-recommendations--generate-target="workoutTemplate">
-  <div class="col-md-6 mb-3">
-    <div class="shadow-sm bg-body-tertiary rounded border h-100 pulse-suggested-success">
-      <div class="bg-success text-light bg-opacity-20 p-2 rounded-top">
-        <h4 class="h6 mb-0 text-truncate"><i class="bi bi-activity me-1"></i><span data-field="exercise"></span></h4>
-      </div>
+  <div class="col-md-6 col-xxl-4">
+    <article class="fp-surface fp-workout h-100 d-flex flex-column pulse-suggested-success">
+      <header class="fp-item-header">
+        <h4 class="h2 d-flex align-items-center gap-2">
+          <span class="fp-item-accent bg-success" aria-hidden="true"></span>
+          <span class="text-truncate" data-field="exercise"></span>
+        </h4>
+      </header>
 
-      <div class="p-3 d-flex flex-wrap gap-2">
-        <div class="border text-center p-2 rounded flex-grow-1" style="min-width: 45%">
-          <p class="small text-muted mb-0"><i class="bi bi-repeat"></i> <%= t('series') %></p>
-          <p class="fw-bold mb-0" data-field="series"></p>
+      <div class="fp-board">
+        <div>
+          <p class="fp-label mb-2"><%= icon "repeat" %> <%= t('series') %></p>
+          <span class="fp-score fp-score-lg" data-field="series"></span>
         </div>
 
-        <div class="border text-center p-2 rounded flex-grow-1" style="min-width: 45%">
-          <p class="small text-muted mb-0"><i class="bi bi-arrow-repeat"></i> <%= t('repetitions') %></p>
-          <p class="fw-bold mb-0" data-field="repetitions"></p>
+        <div>
+          <p class="fp-label mb-2"><%= icon "arrow-repeat" %> <%= t('repetitions') %></p>
+          <span class="fp-score fp-score-md d-block pt-2" data-field="repetitions"></span>
         </div>
 
-        <div class="border text-center p-2 rounded flex-grow-1" style="min-width: 45%">
-          <p class="small text-muted mb-0"><i class="bi bi-stopwatch"></i> <%= t('interval') %></p>
-          <p class="fw-bold mb-0" data-field="interval"></p>
-        </div>
-
-        <div class="border text-center p-2 rounded flex-grow-1" style="min-width: 45%">
-          <p class="small text-muted mb-0"><i class="bi bi-weight"></i> <%= t('charge') %></p>
-          <p class="fw-bold mb-0" data-field="charge"></p>
+        <div>
+          <p class="fp-label mb-2"><%= icon "speedometer" %> <%= t('charge') %></p>
+          <span class="fp-score fp-score-sm d-block text-truncate pt-2" data-field="charge"></span>
         </div>
       </div>
-    </div>
+
+      <div class="fp-timer mt-auto">
+        <span class="fp-label"><%= icon "stopwatch" %> <%= t('interval') %></span>
+        <span class="fp-score fp-score-md" data-field="interval"></span>
+      </div>
+    </article>
   </div>
 </template>

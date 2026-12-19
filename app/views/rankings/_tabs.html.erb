@@ -1,13 +1,8 @@
-<ul class="nav nav-pills gap-2 mb-4">
-  <li class="nav-item">
-    <%= link_to global_rankings_path, class: "nav-link #{'active' if current_page?(global_rankings_path)}", data: { turbo_action: "replace" } do %>
-      <i class="bi bi-globe me-1"></i> <%= t('rankings.tabs.global') %>
+<nav class="fp-chips mb-3" aria-label="<%= t('rankings.tabs.label') %>">
+  <% { global: [ global_rankings_path, "globe2" ], friends: [ friends_rankings_path, "people" ] }.each do |tab, (path, icon_name)| %>
+    <% active = current_page?(path) %>
+    <%= link_to path, class: "fp-chip #{'active' if active}", aria: { current: ('page' if active) }, data: { turbo_action: "replace" } do %>
+      <%= icon icon_name %><%= t("rankings.tabs.#{tab}") %>
     <% end %>
-  </li>
-
-  <li class="nav-item">
-    <%= link_to friends_rankings_path, class: "nav-link #{'active' if current_page?(friends_rankings_path)}", data: { turbo_action: "replace" } do %>
-      <i class="bi bi-people me-1"></i> <%= t('rankings.tabs.friends') %>
-    <% end %>
-  </li>
-</ul>
+  <% end %>
+</nav>

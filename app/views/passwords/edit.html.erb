@@ -1,56 +1,14 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title"), back: identity_settings_path, css: "fp-account" %>
 
-<h1 class="mb-3">
-  <%= link_to identity_settings_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
+<%= form_with(url: password_path, method: :patch, class: 'fp-account', data: { controller: "bridge--form", action: "turbo:submit-start->bridge--form#submitStart turbo:submit-end->bridge--form#submitEnd" }) do |form| %>
+  <%= render 'shared/form_errors', record: @user, message: t('.error_message_form') %>
 
-<%= form_with(url: password_path, method: :patch, data: { controller: "bridge--form", action: "turbo:submit-start->bridge--form#submitStart turbo:submit-end->bridge--form#submitEnd" }) do |form| %>
-  <% if @user.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(@user.errors.count, t('error')) %> <%= t('.error_message_form')%></h2>
+  <%= render 'shared/password_field', form:, field: :password_challenge, label: t('.label.password_challenge'), autocomplete: 'current-password', autofocus: true %>
 
-      <ul>
-        <% @user.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render 'shared/password_field', form:, field: :password, label: t('.label.password'), autocomplete: 'new-password', hint: t('minimum_characters') %>
+  <%= render 'shared/password_field', form:, field: :password_confirmation, label: t('.label.password_confirmation'), autocomplete: 'new-password' %>
 
-  <div class='mb-3'>
-    <%= form.label :password_challenge, t('.label.password_challenge'), style: "display: block", class: 'form-label' %>
-    <div class="position-relative" data-controller="password-visibility">
-      <%= form.password_field :password_challenge, required: true, autofocus: true, autocomplete: "current-password", class: 'form-control pe-5', placeholder: "••••••••", data: { "password-visibility-target": "input" } %>
-      <button class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-2 text-body-secondary border-0" type="button" data-action="password-visibility#toggle" aria-label="<%= t('toggle_password_visibility') %>">
-        <i class="bi bi-eye" data-password-visibility-target="icon"></i>
-      </button>
-    </div>
-  </div>
-
-  <div class='mb-3'>
-    <%= form.label :password, t('.label.password'), style: "display: block", class: 'form-label' %>
-    <div class="position-relative" data-controller="password-visibility">
-      <%= form.password_field :password, required: true, autocomplete: "new-password", class: 'form-control pe-5', placeholder: "••••••••", data: { "password-visibility-target": "input" } %>
-      <button class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-2 text-body-secondary border-0" type="button" data-action="password-visibility#toggle" aria-label="<%= t('toggle_password_visibility') %>">
-        <i class="bi bi-eye" data-password-visibility-target="icon"></i>
-      </button>
-    </div>
-    <%= content_tag :small, t('minimum_characters'), class: "text-muted" %>
-  </div>
-
-  <div class='mb-3'>
-    <%= form.label :password_confirmation, t('.label.password_confirmation'), style: "display: block", class: 'form-label' %>
-    <div class="position-relative" data-controller="password-visibility">
-      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: 'form-control pe-5', placeholder: "••••••••", data: { "password-visibility-target": "input" } %>
-      <button class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-2 text-body-secondary border-0" type="button" data-action="password-visibility#toggle" aria-label="<%= t('toggle_password_visibility') %>">
-        <i class="bi bi-eye" data-password-visibility-target="icon"></i>
-      </button>
-    </div>
-  </div>
-
-  <div class='mb-3'>
-    <%= form.submit t("save"), data: { "bridge--form-target": "submit", "bridge-title": t("save") }, class: 'btn btn-success' %>
+  <div class="mt-3">
+    <%= form.submit t('save'), data: { "bridge--form-target": "submit", "bridge-title": t("save") }, class: 'btn btn-success' %>
   </div>
 <% end %>

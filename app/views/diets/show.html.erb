@@ -1,12 +1,6 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title"), back: sheet_diets_path(@sheet) %>
 
-<h1 class="mb-3">
-  <%= link_to sheet_diets_path(@sheet), class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
-
-<div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
+<div class="d-flex flex-column fp-page-fill">
   <%= render @diet, completed: @diet.completions.current_round.exists? %>
 
   <%= render 'diets/analyze', percentage: @percentage unless @diet.calories.zero? %>
@@ -21,5 +15,5 @@
     </div>
   </div>
 
-  <%= image_tag 'undraw/cooking.svg', alt: '', class: 'img-fluid mt-auto ms-auto' %>
+  <%= illustration "diet" %>
 </div>

@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["switch"]
+  static targets = ["option"]
 
   connect() {
     this.media = window.matchMedia("(prefers-color-scheme: dark)")
@@ -12,36 +12,55 @@ export default class extends Controller {
     this.media?.removeEventListener("change", this.handler)
   }
 
-  toggle() {
-    const next = this.#nextTheme
-    this.element.dataset.bsTheme = next
-    localStorage.setItem("theme", next)
-    this.#syncSwitch(next)
-  }
-
   system() {
     const next = this.#systemTheme
     this.element.dataset.bsTheme = next
     localStorage.removeItem("theme")
-    this.#syncSwitch(next)
+    this.#syncOptions()
+    this.#syncCookie()
+  }
+
+  choose({ params: { theme } }) {
+    theme === "system" ? this.system() : this.#apply(theme)
+  }
+
+  #apply(theme) {
+    this.element.dataset.bsTheme = theme
+    localStorage.setItem("theme", theme)
+    this.#syncOptions()
+    this.#syncCookie()
   }
 
   #update() {
     const storedTheme = localStorage.getItem("theme");
     const theme = storedTheme || this.#systemTheme
     this.element.dataset.bsTheme = theme
-    this.#syncSwitch(theme)
+    this.#syncOptions()
+    this.#syncCookie()
   }
 
-  #syncSwitch(theme) {
-    if (this.hasSwitchTarget) this.switchTarget.checked = theme === "dark"
+  #syncCookie() {
+    this.#remember(localStorage.getItem("theme"))
+  }
+
+  #syncOptions() {
+    const chosen = localStorage.getItem("theme") || "system"
+    this.optionTargets.forEach(option => {
+      option.setAttribute("aria-pressed", option.dataset.themeThemeParam === chosen)
+    })
+  }
+
+  optionTargetConnected() {
+    this.#syncOptions()
   }
 
   get #systemTheme() {
     return this.media.matches ? "dark" : "light"
   }
 
-  get #nextTheme() {
-    return this.element.dataset.bsTheme === "dark" ? "light" : "dark";
+  #remember(theme) {
+    document.cookie = theme
+      ? `theme=${theme}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`
+      : "theme=; path=/; max-age=0; SameSite=Lax"
   }
 }

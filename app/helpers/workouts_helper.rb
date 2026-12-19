@@ -1,14 +1,16 @@
 module WorkoutsHelper
   def workout_completion_button(sheet, workout, completion)
-    spinner_icon = content_tag(:i, '', class: 'bi bi-hourglass-split')
+    spinner_icon = icon("hourglass-split")
 
     if completion&.series_zero?
-      button_to sheet_workout_completion_path(sheet, workout), method: :delete, class: 'btn btn-sm btn-danger', data: { turbo_submits_with: spinner_icon } do
-        content_tag(:i, '', class: 'bi bi-x-lg')
+      button_to sheet_workout_completion_path(sheet, workout), method: :delete, class: 'btn btn-outline-body fp-icon-btn',
+        title: t('undo_completion'), aria: { label: t('undo_completion') }, data: { turbo_submits_with: spinner_icon } do
+        icon("arrow-counterclockwise")
       end
     else
-      button_to sheet_workout_completion_path(sheet, workout), class: 'btn btn-sm btn-light', data: { turbo_submits_with: spinner_icon } do
-        content_tag(:i, '', class: 'bi bi-check-lg')
+      button_to sheet_workout_completion_path(sheet, workout), class: 'btn btn-success fp-icon-btn',
+        title: t('workouts.timer.complete_series'), aria: { label: t('workouts.timer.complete_series') }, data: { turbo_submits_with: spinner_icon } do
+        icon("check-lg")
       end
     end
   end
@@ -18,8 +20,8 @@ module WorkoutsHelper
     return if completion&.series_zero?
 
     button_to sheet_workout_completion_path(sheet, workout), method: :delete,
-      class: 'btn btn-sm btn-success position-absolute top-0 end-0 translate-middle px-3 py-0 lh-1' do
-      content_tag(:i, '', class: 'bi bi-arrow-counterclockwise')
+      class: 'btn btn-sm btn-link text-body-secondary p-1 lh-1', title: t('workouts.timer.reset_series'), aria: { label: t('workouts.timer.reset_series') } do
+      icon("arrow-counterclockwise")
     end
   end
 

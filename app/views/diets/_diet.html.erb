@@ -1,44 +1,45 @@
-<div id="<%= dom_id diet %>" class="shadow-sm bg-body-tertiary rounded border">
-  <div class="<%= completed ? 'bg-secondary text-light' : 'bg-orange text-light' %> bg-opacity-20 p-2 rounded-top d-flex justify-content-between align-items-center">
-
-    <h2 class="h6 mb-0 text-truncate">
-      <i class="bi bi-cup-hot me-1"></i> <%= diet.meal %>
+<%# locals: (diet:, completed: false, readonly: action_name == "show") %>
+<article id="<%= dom_id diet %>" class="fp-surface fp-diet h-100 d-flex flex-column <%= "is-done" if completed %>">
+  <header class="fp-item-header">
+    <h2 class="d-flex align-items-center gap-2">
+      <span class="fp-item-accent <%= completed ? 'bg-secondary' : 'bg-orange' %>" aria-hidden="true"></span>
+      <span class="text-truncate"><%= diet.meal %></span>
     </h2>
 
-    <% unless action_name == 'show' %>
-      <div class="d-flex gap-2">
-        <%= link_to sheet_diet_path(@sheet, diet), data: { turbo_frame: "_top" }, class: "btn btn-sm btn-light" do %>
-          <i class="bi bi-pencil-square"></i>
+    <% unless readonly %>
+      <div class="d-flex gap-1 flex-shrink-0">
+        <%= link_to sheet_diet_path(@sheet, diet), data: { turbo_frame: "_top" }, class: "btn btn-link text-body-secondary fp-icon-btn", title: t('edit'), aria: { label: t('edit') } do %>
+          <%= icon "pencil" %>
         <% end %>
 
         <%= diet_completion_button(@sheet, diet, completed) %>
       </div>
     <% end %>
-  </div>
+  </header>
 
-  <div class="px-3 pb-3">
-    <p class="mb-3"><%= diet.description %></p>
+  <% if diet.description.present? %>
+    <div class="fp-diet-description px-3 mb-3 text-body-secondary"><%= diet.description %></div>
+  <% end %>
 
-    <div class="small rounded row g-0 m-0 border">
-      <div class="col-6 col-md-3 text-center p-1 border-end">
-        <p class="text-muted mb-0"><i class="bi bi-egg-fried"></i> <%= t('proteins') %></p>
-        <p class="fw-bold mb-0 text-primary"><%= diet.protein_g %>g</p>
-      </div>
+  <div class="fp-board fp-board-4 mt-auto">
+    <div>
+      <p class="fp-label mb-2"><%= icon "fire", class: "text-orange" %> <%= t('calories') %></p>
+      <span class="fp-score fp-score-md"><%= score diet.calories %></span><span class="fp-unit">kcal</span>
+    </div>
 
-      <div class="col-6 col-md-3 text-center p-1 border-end">
-        <p class="small text-muted mb-0"><i class="bi bi-basket"></i> <%= t('carbohydrates') %></p>
-        <p class="fw-bold mb-0 text-success"><%= diet.carbohydrate_g %>g</p>
-      </div>
+    <div>
+      <p class="fp-label mb-2"><span class="fp-macro-dot bg-primary" aria-hidden="true"></span> <%= t('proteins') %></p>
+      <span class="fp-score fp-score-md"><%= score diet.protein_g %></span><span class="fp-unit">g</span>
+    </div>
 
-      <div class="col-6 col-md-3 text-center p-1 border-end">
-        <p class="small text-muted mb-0"><i class="bi bi-droplet"></i> <%= t('fats') %></p>
-        <p class="fw-bold mb-0 text-warning"><%= diet.fat_g %>g</p>
-      </div>
+    <div>
+      <p class="fp-label mb-2"><span class="fp-macro-dot bg-success" aria-hidden="true"></span> <%= t('carbohydrates') %></p>
+      <span class="fp-score fp-score-md"><%= score diet.carbohydrate_g %></span><span class="fp-unit">g</span>
+    </div>
 
-      <div class="col-6 col-md-3 text-center p-1">
-        <p class="small text-muted mb-0"><i class="bi bi-fire"></i> <%= t('calories')%></p>
-        <p class="fw-bold mb-0 text-danger"><%= diet.calories %></p>
-      </div>
+    <div>
+      <p class="fp-label mb-2"><span class="fp-macro-dot bg-warning" aria-hidden="true"></span> <%= t('fats') %></p>
+      <span class="fp-score fp-score-md"><%= score diet.fat_g %></span><span class="fp-unit">g</span>
     </div>
   </div>
-</div>
+</article>

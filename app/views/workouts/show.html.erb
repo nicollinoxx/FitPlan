@@ -1,12 +1,6 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title"), back: sheet_workouts_path(@sheet) %>
 
-<h1>
-  <%= link_to sheet_workouts_path(@sheet), class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
-
-<div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
+<div class="d-flex flex-column fp-page-fill">
   <div class="my-4">
     <%= render @workout, completion: @workout.completions.current_round.first %>
   </div>
@@ -20,5 +14,5 @@
     </div>
   </div>
 
-  <%= image_tag 'undraw/working_out.svg', alt: '', class: 'img-fluid mt-auto ms-auto' %>
+  <%= illustration "workout" %>
 </div>

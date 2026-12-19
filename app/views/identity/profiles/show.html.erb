@@ -1,71 +1,71 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title"), back: (request.referer if request.referer.to_s.include?("/social/profiles")), css: "fp-account" do %>
+  <%= button_to icon_label("box-arrow-right", t("logout")), session_path(Current.session), method: :delete,
+        data: { controller: "bridge--nav-button", bridge_title: t("logout"), turbo_confirm: t(".logout_confirm") },
+        class: "btn btn-outline-danger d-inline-flex d-lg-none align-items-center gap-2 hide-on-mobile" %>
+<% end %>
 
-<div class="mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-  <h1 class="mb-0">
-    <% unless request.referer.to_s.include?("/social/profiles") %>
-      <%= t('.title') %>
-    <% else %>
-      <%= link_to request.referer, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-        <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-      <% end %>
-    <% end %>
-  </h1>
-
-  <%= button_to t('logout'), Current.session, method: :delete, data: { controller: "bridge--nav-button", bridge_title: t('logout'), 'turbo-confirm': t('message_destroy') }, class: 'btn btn-danger hide-on-mobile' %>
-</div>
-
-<div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
-  <div>
-    <div class="mb-3 text-center">
-      <div class="d-flex justify-content-center align-items-center mb-3 gap-4">
-        <div class="position-relative">
-          <% if Current.user.unseen_followers? %>
-            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-warning rounded-circle"></span>
-          <% end %>
-
-          <%= link_to t('social.profiles.show.followers', count: Current.user.followers.count), followers_social_profile_path(Current.user), data: { turbo_prefetch: false }, class: 'text-primary text-decoration-none fw-semibold' %>
-        </div>
-
-        <%= link_to t('social.profiles.show.followings', count: Current.user.followings.count), followings_social_profile_path(Current.user), class: 'text-primary text-decoration-none fw-semibold' %>
-      </div>
-
+<div class="d-flex flex-column fp-page-fill">
+  <div class="fp-account">
+    <section class="fp-surface fp-profile-hero" aria-label="<%= t('.title') %>">
       <%= render "avatar_form", user: @user %>
 
-      <h5 class="mb-2 fw-bold"><i class="bi bi-person-fill"></i> <%= @user.name %></h5>
+      <h2 class="fs-4 fw-bold mt-3 mb-0 text-break"><%= @user.name.presence || @user.handle %></h2>
+      <p class="fp-profile-meta mb-0">
+        <span><%= icon "at" %><%= @user.handle %></span>
+        <span><%= icon "envelope" %><%= @user.email %></span>
+      </p>
 
-      <p class="mb-2 text-muted">@ <%= @user.handle %></p>
-      <p class="text-muted small"><i class="bi bi-envelope-fill"></i> <%= @user.email %></p>
-    </div>
+      <div class="fp-chips justify-content-center flex-wrap">
+        <%= link_to followers_social_profile_path(Current.user), data: { turbo_prefetch: false }, class: 'fp-chip position-relative' do %>
+          <%= icon "person-heart" %><%= t('social.profiles.show.followers', count: Current.user.followers.count) %>
+          <% if Current.user.unseen_followers? %>
+            <span class="fp-chip-dot" title="<%= t('social.profiles.followers.unseen') %>"><span class="visually-hidden"><%= t('social.profiles.followers.unseen') %></span></span>
+          <% end %>
+        <% end %>
 
-    <div class="d-flex justify-content-start align-items-center gap-2 mt-2">
-      <div class="dropdown">
-        <button class="btn btn-sm btn-light border dropdown-toggle" type="button" data-bs-toggle="dropdown">
-          <i class="bi bi-person-fill me-1"></i><%= t('.profile') %>
-        </button>
-        <ul class="dropdown-menu">
-          <li>
-            <%= link_to edit_identity_profile_path, class: "dropdown-item" do %>
-              <i class="bi bi-pencil-square me-2"></i><%= t('.edit') %>
-            <% end %>
-          </li>
-          <li>
-            <%= link_to @user.healthy_metric.present? ? identity_healthy_metric_path : new_identity_healthy_metric_path, class: "dropdown-item" do %>
-              <i class="bi bi-calculator-fill me-2"></i><%= t('.metrics') %>
-            <% end %>
-          </li>
-          <li>
-            <%= link_to dashboard_path, class: "dropdown-item" do %>
-              <i class="bi bi-activity me-2"></i><%= t('link_dashboard') %>
-            <% end %>
-          </li>
-        </ul>
+        <%= link_to followings_social_profile_path(Current.user), class: 'fp-chip' do %>
+          <%= icon "person-check" %><%= t('social.profiles.show.followings', count: Current.user.followings.count) %>
+        <% end %>
+
+        <span class="fp-chip" title="<%= t('dashboards.show.cards.streak') %>">
+          <%= icon "fire", class: "text-orange" %><%= t('.streak', count: Current.user.current_streak) %>
+        </span>
       </div>
 
-      <%= link_to identity_settings_path, class: "btn btn-sm btn-light border" do %>
-        <i class="bi bi-gear-fill me-1"></i><%= t('identity.settings.show.title') %>
-      <% end %>
-    </div>
+      <div class="fp-profile-actions">
+        <%= link_to edit_identity_profile_path, class: 'btn btn-success' do %>
+          <%= icon "pencil" %><%= t('.edit') %>
+        <% end %>
+        <%= link_to @user.healthy_metric.present? ? identity_healthy_metric_path : new_identity_healthy_metric_path, class: 'btn btn-outline-secondary text-body' do %>
+          <%= icon "heart-pulse", class: "text-orange" %><%= t('.metrics') %>
+        <% end %>
+      </div>
+    </section>
+
+    <h2 class="d-block mt-4 mb-2 ms-1 small fw-semibold text-body-secondary"><%= t('.account') %></h2>
+    <ul class="fp-list fp-list-plain">
+      <li>
+        <%= link_to dashboard_path, class: 'fp-list-row' do %>
+          <span class="fp-icon-tile bg-body-secondary"><%= icon "bar-chart" %></span>
+          <span class="fp-list-text">
+            <span class="fp-list-title"><%= t('link_dashboard') %></span>
+            <span class="fp-list-hint"><%= t('.dashboard_hint') %></span>
+          </span>
+          <%= icon "chevron-right", class: "fp-list-chevron" %>
+        <% end %>
+      </li>
+      <li>
+        <%= link_to identity_settings_path, class: 'fp-list-row' do %>
+          <span class="fp-icon-tile bg-body-secondary"><%= icon "gear" %></span>
+          <span class="fp-list-text">
+            <span class="fp-list-title"><%= t('identity.settings.show.title') %></span>
+            <span class="fp-list-hint"><%= t('.settings_hint') %></span>
+          </span>
+          <%= icon "chevron-right", class: "fp-list-chevron" %>
+        <% end %>
+      </li>
+    </ul>
   </div>
 
-  <%= image_tag 'undraw/profile.svg', alt: '', class: 'img-fluid mt-auto ms-auto', style: 'width: 25rem;' %>
+  <%= illustration "profile" %>
 </div>

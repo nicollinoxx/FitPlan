@@ -1,17 +1,24 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title") %>
 
-<h1 class="mb-2"><%= t('.title') %></h1>
-
-<%= form_with url: social_profiles_path, method: :get, data: { controller: "search", turbo_frame: "profiles" } do |form| %>
-  <div class="mb-3">
-    <%= form.label :query, t('search') %>
-    <%= form.text_field :query, class: 'form-control', placeholder: t('.placeholder.query'), data: { action: "search#submit" } %>
-  </div>
+<%= form_with url: social_profiles_path, method: :get, class: "fp-search position-relative mb-3", data: { controller: "search", turbo_frame: "profiles" } do |form| %>
+  <%= icon "search" %>
+  <%= form.search_field :query, value: params[:query], class: 'form-control', placeholder: t('.placeholder.query'), aria: { label: t('search') }, data: { action: "search#submit" } %>
 <% end %>
 
 <%= turbo_frame_tag :profiles do %>
-  <div id="paginables" class="row">
-    <%= render partial: 'shared/profile', collection: @page.records, as: :profile %>
-    <%= render "shared/paginables/next_page_container", src: social_profiles_path(query: params[:query], page: @page.next_param, format: :turbo_stream) unless @page.last? %>
-  </div>
+  <% if params[:query].blank? %>
+    <%= empty_state "people", t(".hint") do %>
+      <div class="fp-chips justify-content-center flex-wrap">
+        <%= link_to icon_label("person-heart", t("social.profiles.followers.title")), followers_social_profile_path(Current.user), class: "fp-chip", data: { turbo_frame: "_top" } %>
+        <%= link_to icon_label("person-check", t("social.profiles.followings.title")), followings_social_profile_path(Current.user), class: "fp-chip", data: { turbo_frame: "_top" } %>
+      </div>
+    <% end %>
+  <% elsif @page.records.empty? %>
+    <%= empty_state "person-x", t(".no_results", query: params[:query]) %>
+  <% else %>
+    <div id="paginables" class="row g-2 g-md-3">
+      <%= render partial: 'shared/profile', collection: @page.records, as: :profile %>
+      <%= render "shared/paginables/next_page_container", src: social_profiles_path(query: params[:query], page: @page.next_param, format: :turbo_stream) unless @page.last? %>
+    </div>
+  <% end %>
 <% end %>

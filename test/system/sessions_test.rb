@@ -22,7 +22,7 @@ class SessionsTest < ApplicationSystemTestCase
     sign_in_as @user
     visit sessions_url
 
-    click_on t("destroy"), match: :first
+    within("#sessions") { click_on t("logout") }
     confirm_dialog
 
     assert_text t("notice.session.destroy")

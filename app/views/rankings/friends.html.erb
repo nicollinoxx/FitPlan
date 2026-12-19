@@ -1,20 +1,16 @@
-<% content_for(:title, t('.title')) %>
-
-<h1><%= t('.title') %></h1>
-<%= render 'about' %>
+<%= page_header t(".title") %>
 
 <%= render 'tabs' %>
 <%= render 'summary' %>
+<%= render 'about' %>
 
-<div id="paginables" class="mb-3">
+<div id="paginables" class="d-flex flex-column gap-2 mb-3">
   <%= render partial: 'ranking', collection: @page.records, as: :ranking, locals: { offset: @offset } %>
   <%= render 'shared/paginables/next_page_container', src: friends_rankings_path(page: @page.next_param, format: :turbo_stream) unless @page.last? %>
 </div>
 
 <% unless @user.friends.exists? %>
-  <div class="text-center py-5 text-muted">
-    <i class="bi bi-people fs-1 d-block mb-3"></i>
-    <p><%= t('.empty') %></p>
-    <%= link_to t('.find_friends'), social_profiles_path, class: 'btn btn-success' %>
-  </div>
+  <%= empty_state "people", t(".empty") do %>
+    <%= link_to icon_label("search", t(".find_friends"), class: "me-1"), social_profiles_path, class: "btn btn-success" %>
+  <% end %>
 <% end %>
