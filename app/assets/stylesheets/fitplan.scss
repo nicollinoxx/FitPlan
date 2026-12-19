@@ -214,11 +214,7 @@ body:not(.fp-has-nav) { padding-top: env(safe-area-inset-top); }
   z-index: 1030;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  box-sizing: border-box;
-  height: calc(#{$fp-tabbar-height} + #{$fp-tabbar-safe-area} + 1px);
   padding-bottom: $fp-tabbar-safe-area;
-  overflow: hidden;
-  contain: layout paint;
   background-color: var(--fp-topbar-bg);
   border-top: 1px solid var(--fp-hairline);
 }
@@ -257,6 +253,10 @@ body:not(.fp-has-nav) { padding-top: env(safe-area-inset-top); }
     }
   }
 }
+
+html { min-height: 100%; }
+
+.fp-has-nav { min-height: 100vh; min-height: 100dvh; }
 
 @media (max-width: 991.98px) {
   .fp-has-nav {
