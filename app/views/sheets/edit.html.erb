@@ -1,4 +1,4 @@
-<%= page_header t(".title"), back: sheet_path(@sheet) %>
+<%= page_header t(".title"), back: sheets_path %>
 
 <% if @sheet.workouts.exists? || @sheet.diets.exists? %>
   <div class="alert alert-warning py-2 rounded" role="alert"><%= t('.alert')%></div>
@@ -7,3 +7,5 @@
 <div class="my-4">
     <%= render "form", sheet: @sheet %>
 </div>
+
+<%= button_to t('destroy'), @sheet, method: :delete, data: { 'turbo-confirm': t('message_destroy') }, class: 'btn btn-outline-danger' %>

@@ -22,21 +22,7 @@ class SheetsControllerTest < ActionDispatch::IntegrationTest
       post sheets_url, params: { sheet: { description: @sheet.description, name: @sheet.name, sheet_type: @sheet.sheet_type } }
     end
 
-    assert_redirected_to sheet_url(Sheet.last)
-  end
-
-  test "should show sheet" do
-    get sheet_url(@sheet, @user)
-    assert_response :success
-  end
-
-  test "show tells a suggested sheet from a hand made one" do
-    get sheet_url(@sheet)
-    assert_select "li", text: I18n.t("sheets.show.origins.manual")
-
-    @sheet.update!(suggested: true)
-    get sheet_url(@sheet)
-    assert_select "li", text: I18n.t("sheets.show.origins.suggested")
+    assert_redirected_to sheet_workouts_path(Sheet.last)
   end
 
   test "should get edit" do
@@ -46,7 +32,7 @@ class SheetsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update sheet" do
     patch sheet_url(@sheet), params: { sheet: { description: @sheet.description, name: @sheet.name, sheet_type: @sheet.sheet_type } }
-    assert_redirected_to sheet_url(@sheet)
+    assert_redirected_to sheets_url(format: :html)
   end
 
   test "should destroy sheet" do

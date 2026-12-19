@@ -54,7 +54,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :sheets do
+  resources :sheets, except: :show do
     resource :completion, only: %i[create destroy], module: :sheets
     resource :position, only: :update, module: :sheets
 

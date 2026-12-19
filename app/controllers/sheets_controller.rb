@@ -1,13 +1,10 @@
 class SheetsController < ApplicationController
   before_action :set_user
-  before_action :set_sheet, only: %i[ show edit update destroy ]
+  before_action :set_sheet, only: %i[ edit update destroy ]
 
   def index
     @sheets = @user.sheets.filter_by(params[:type], params[:completed], params[:search])
     set_page_and_extract_portion_from @sheets.includes(:sheet_completions_today, :workouts, :diets).positioned
-  end
-
-  def show
   end
 
   def new
@@ -21,7 +18,7 @@ class SheetsController < ApplicationController
     @sheet = @user.sheets.build(sheet_params)
 
     if @sheet.save
-      refresh_or_redirect_to sheet_url(@sheet), notice: I18n.t('notice.sheet.create')
+      refresh_or_redirect_to helpers.sheet_diets_or_workouts_path(@sheet), notice: I18n.t('notice.sheet.create')
     else
       render :new, status: :unprocessable_entity
     end
@@ -29,7 +26,7 @@ class SheetsController < ApplicationController
 
   def update
     if @sheet.update(sheet_params)
-      refresh_or_redirect_to sheet_url(@sheet), notice: I18n.t('notice.sheet.update')
+      refresh_or_redirect_to sheets_url(format: :html), notice: I18n.t('notice.sheet.update')
     else
       render :edit, status: :unprocessable_entity
     end
