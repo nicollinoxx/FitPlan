@@ -54,7 +54,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :sheets do
+  resources :sheets, except: :show do
     resource :completion, only: %i[create destroy], module: :sheets
     resource :position, only: :update, module: :sheets
 
@@ -63,12 +63,12 @@ Rails.application.routes.draw do
     post  "diets/generation",    to: "diets/generations#create",    as: :diets_generation
     patch "diets/generation",    to: "diets/generations#update"
 
-    resources :diets do
+    resources :diets, except: :show do
       resource :completion, only: %i[create destroy], module: :diets
       resource :position, only: :update, module: :diets
     end
 
-    resources :workouts do
+    resources :workouts, except: :show do
       resource :completion, only: %i[create destroy], module: :workouts
       resource :position, only: :update, module: :workouts
       resources :videos, only: [:destroy], module: :workouts

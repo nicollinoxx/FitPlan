@@ -254,6 +254,8 @@ body:not(.fp-has-nav) { padding-top: env(safe-area-inset-top); }
   }
 }
 
+.fp-has-nav { min-height: 100vh; }
+
 @media (max-width: 991.98px) {
   .fp-has-nav {
     padding-bottom: calc(#{$fp-tabbar-height} + #{$fp-tabbar-safe-area} + 1rem);

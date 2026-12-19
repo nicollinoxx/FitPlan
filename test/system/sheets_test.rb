@@ -24,8 +24,7 @@ class SheetsTest < ApplicationSystemTestCase
   end
 
   test "should update Sheet" do
-    visit sheet_url(@sheet)
-    click_on t("edit"), match: :first
+    visit edit_sheet_url(@sheet)
 
     fill_in :sheet_name, with: @sheet.name
     fill_in :sheet_description, with: @sheet.description
@@ -35,7 +34,7 @@ class SheetsTest < ApplicationSystemTestCase
   end
 
   test "should destroy Sheet" do
-    visit sheet_url(@sheet)
+    visit edit_sheet_url(@sheet)
     click_on t("destroy"), match: :first
     confirm_dialog
 

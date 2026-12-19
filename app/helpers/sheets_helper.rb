@@ -1,10 +1,4 @@
 module SheetsHelper
-  SHEET_ORIGIN_ICONS = { copied: "files", suggested: "stars", manual: "pencil" }.freeze
-
-  def sheet_origin(sheet)
-    icon_label SHEET_ORIGIN_ICONS[sheet.origin], t("sheets.show.origins.#{sheet.origin}"), class: "me-1"
-  end
-
   def sheet_icon(sheet)
     sheet.workout? ? "heart-pulse" : "egg-fried"
   end

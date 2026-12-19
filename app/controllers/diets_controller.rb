@@ -1,15 +1,11 @@
 class DietsController < ApplicationController
   include SheetScoped
-  before_action :set_diet, only: %i[ show edit update destroy ]
+  before_action :set_diet, only: %i[ edit update destroy ]
   before_action :redirect_if_sheet_type_is_same_as_workout
 
   def index
     @diets = @sheet.diets.positioned
     @completions_by_diet_id = @sheet.completed_diets_indexed_by_diet_id
-  end
-
-  def show
-    @percentage = @diet.percentage_of_calories
   end
 
   def new
@@ -23,7 +19,7 @@ class DietsController < ApplicationController
     @diet = @sheet.diets.build(diet_params)
 
     if @diet.save
-      refresh_or_redirect_to sheet_diet_url(@sheet, @diet), notice: I18n.t('notice.diet.create')
+      refresh_or_redirect_to sheet_diets_url(@sheet), notice: I18n.t('notice.diet.create')
     else
       render :new, status: :unprocessable_entity
     end
@@ -31,7 +27,7 @@ class DietsController < ApplicationController
 
   def update
     if @diet.update(diet_params)
-      refresh_or_redirect_to sheet_diet_url(@sheet, @diet), notice: I18n.t('notice.diet.update')
+      refresh_or_redirect_to sheet_diets_url(@sheet), notice: I18n.t('notice.diet.update')
     else
       render :edit, status: :unprocessable_entity
     end

@@ -8,7 +8,7 @@
 
     <% unless readonly %>
       <div class="d-flex gap-1 flex-shrink-0">
-        <%= link_to sheet_diet_path(@sheet, diet), data: { turbo_frame: "_top" }, class: "btn btn-link text-body-secondary fp-icon-btn", title: t('edit'), aria: { label: t('edit') } do %>
+        <%= link_to edit_sheet_diet_path(@sheet, diet), data: { turbo_frame: "_top" }, class: "btn btn-link text-body-secondary fp-icon-btn", title: t('edit'), aria: { label: t('edit') } do %>
           <%= icon "pencil" %>
         <% end %>
 
@@ -42,4 +42,6 @@
       <span class="fp-score fp-score-md"><%= score diet.fat_g %></span><span class="fp-unit">g</span>
     </div>
   </div>
+
+  <%= render 'diets/analyze', percentage: diet.percentage_of_calories unless diet.calories.zero? %>
 </article>

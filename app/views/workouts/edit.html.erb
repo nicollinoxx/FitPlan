@@ -1,3 +1,5 @@
-<%= page_header t(".title"), back: sheet_workout_path(@sheet, @workout) %>
+<%= page_header t(".title"), back: sheet_workouts_path(@sheet) %>
 
 <%= render "form", workout: @workout %>
+
+<%= button_to t('destroy'), sheet_workout_path(@sheet, @workout), method: :delete, data: { 'turbo-confirm': t('message_destroy') }, class: 'btn btn-outline-danger mt-2 mb-3' %>
