@@ -1,33 +1,26 @@
 <% other = share_other_user(share) %>
 <% pending_count = share_pending_count(share) %>
+<% sent = share.sender_id == Current.user.id %>
 
-<div id="<%= dom_id(share) %>" class="col-md-6 hover-zoom-sm">
-  <%= link_to sheets_share_path(share, filter: params[:filter]), data: { turbo_frame: "_top" }, class: "text-decoration-none text-body" do %>
-    <div class="bg-body-tertiary border-start border-2 border-success shadow-sm rounded p-3 h-100">
-      <div class="d-flex align-items-center gap-3">
-        <% if other.avatar.attached? %>
-          <%= image_tag other.avatar, class: "rounded-circle object-fit-cover flex-shrink-0", size: 44, alt: "" %>
+<div id="<%= dom_id(share) %>" class="col-md-6 col-xxl-4">
+  <article class="fp-surface fp-person <%= 'is-new' if pending_count.positive? && !sent %>">
+    <%= render 'shared/user_avatar', user: other, classes: 'fp-avatar-lg' %>
+
+    <div class="flex-grow-1 min-w-0">
+      <h2 class="fp-person-name">
+        <%= link_to other.name, sheets_share_path(share, filter: params[:filter]), data: { turbo_frame: "_top" }, class: "stretched-link text-reset text-decoration-none" %>
+      </h2>
+
+      <p class="fp-sheet-meta">
+        <% if pending_count.positive? %>
+          <span class="fw-semibold text-warning-emphasis"><%= icon "hourglass-split" %><%= pending_count %> <%= t('.pending') %></span>
         <% else %>
-          <div class="rounded-circle bg-secondary-subtle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
-            <i class="bi bi-person-fill text-secondary fs-5"></i>
-          </div>
+          <span class="text-success"><%= icon "check2-all", role: "img", aria: { label: "OK" } %></span>
         <% end %>
-
-        <div class="flex-grow-1 min-w-0">
-          <h6 class="mb-0 fw-semibold text-truncate"><%= other.name %></h6>
-          <small class="text-muted">
-            <%= t(share.sender_id == Current.user.id ? '.sent' : '.received', count: share.sheet_requests.size) %>
-          </small>
-        </div>
-
-        <div class="text-end flex-shrink-0">
-          <% if pending_count > 0 %>
-            <span class="badge bg-warning-subtle text-warning"><%= pending_count %> <%= t('.pending') %></span>
-          <% else %>
-            <i class="bi bi-check2-all text-success"></i>
-          <% end %>
-        </div>
-      </div>
+        <span><%= icon sent ? "send" : "inbox" %><%= t(sent ? '.sent' : '.received', count: share.sheet_requests.size) %></span>
+      </p>
     </div>
-  <% end %>
+
+    <%= icon "chevron-right", class: "text-body-secondary flex-shrink-0" %>
+  </article>
 </div>

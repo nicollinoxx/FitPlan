@@ -1,8 +1,16 @@
 module SheetsHelper
-  SHEET_ORIGIN_ICONS = { copied: "bi-files", suggested: "bi-stars", manual: "bi-pencil" }.freeze
+  SHEET_ORIGIN_ICONS = { copied: "files", suggested: "stars", manual: "pencil" }.freeze
 
   def sheet_origin(sheet)
-    tag.i(class: "bi #{SHEET_ORIGIN_ICONS[sheet.origin]} me-1") + t("sheets.show.origins.#{sheet.origin}")
+    icon_label SHEET_ORIGIN_ICONS[sheet.origin], t("sheets.show.origins.#{sheet.origin}"), class: "me-1"
+  end
+
+  def sheet_icon(sheet)
+    sheet.workout? ? "heart-pulse" : "egg-fried"
+  end
+
+  def sheet_type_label(sheet)
+    t(sheet.sheet_type)
   end
 
   def sheet_color(sheet)
@@ -15,12 +23,14 @@ module SheetsHelper
 
   def sheet_completion_button(sheet)
     if sheet.completed?
-      button_to sheet_completion_path(sheet), method: :delete, class: "btn btn-sm btn-danger" do
-        content_tag(:i, '', class: 'bi bi-x-lg')
+      button_to sheet_completion_path(sheet), method: :delete, class: "btn btn-outline-body fp-icon-btn",
+        title: t("undo_completion"), aria: { label: t("undo_completion") } do
+        icon("arrow-counterclockwise")
       end
     else
-      button_to sheet_completion_path(sheet), class: "btn btn-sm btn-success" do
-        content_tag(:i, '', class: 'bi bi-check-lg')
+      button_to sheet_completion_path(sheet), class: "btn btn-#{sheet_color(sheet)} fp-icon-btn",
+        title: t("complete"), aria: { label: t("complete") } do
+        icon("check-lg")
       end
     end
   end

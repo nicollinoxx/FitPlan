@@ -1,36 +1,19 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title"), back: identity_profile_path, css: "fp-account" %>
 
-<h1 class="mb-3">
-  <%= link_to identity_profile_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
+<%= form_with(model: @user, url: identity_profile_path, class: 'fp-account') do |form| %>
+  <%= render 'shared/form_errors', record: @user, message: t('.error_message_form') %>
 
-<%= form_with(model: @user, url: identity_profile_path) do |form| %>
-  <% if @user.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(@user.errors.count, t('error')) %> <%= t('.error_message_form') %></h2>
-
-      <ul>
-        <% @user.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <div class='mb-3'>
-    <%= form.label :name, t('.name'), style: "display: block", class: 'form-label' %>
-    <%= form.text_field :name, required: true, class: 'form-control', placeholder: t('.placeholder.name') %>
+  <div class="mb-3">
+    <%= form.label :name, t('.name'), class: 'form-label' %>
+    <%= form.text_field :name, required: true, autocomplete: 'name', class: 'form-control', placeholder: t('.placeholder.name') %>
   </div>
 
-  <div class='mb-3'>
-    <%= form.label :handle, t('.handle'), style: "display: block", class: 'form-label' %>
-    <%= form.text_field :handle, required: true, class: 'form-control', placeholder: t('.placeholder.handle') %>
-    <span class='form-text'><%= t('.handle_description') %></span>
+  <div class="mb-4">
+    <%= form.label :handle, t('.handle'), class: 'form-label' %>
+    <%= form.text_field :handle, required: true, autocapitalize: 'none', spellcheck: false, class: 'form-control',
+          placeholder: t('.placeholder.handle'), aria: { describedby: 'handle-help' } %>
+    <div class="form-text" id="handle-help"><%= t('.handle_description') %></div>
   </div>
 
-  <div>
-    <%= form.submit t("save"), class: 'btn btn-success' %>
-  </div>
+  <%= form.submit t('save'), class: 'btn btn-success' %>
 <% end %>

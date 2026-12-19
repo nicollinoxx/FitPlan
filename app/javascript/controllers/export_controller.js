@@ -7,48 +7,47 @@ export default class extends Controller {
     ignore: { type: Array, default: ["button", "form", ".btn", "[data-bs-toggle]", "img[src*='illustration']", "svg", "footer"] }
   }
 
-  print() {
-    const content = this.sourceTarget.cloneNode(true)
-
-    content.querySelectorAll(this.ignoreValue.join(",")).forEach((el) => el.remove())
-
-    const styles = [...document.querySelectorAll('link[rel="stylesheet"]')]
-      .map((link) => `<link rel="stylesheet" href="${link.href}">`)
-      .join("")
-    
-    const title = this.#escape(this.titleValue)
-
-    const frame = document.createElement("iframe")
-    frame.style.cssText = "position:fixed;width:0;height:0;border:0;visibility:hidden"
-    frame.srcdoc = `<!DOCTYPE html>
-      <html data-bs-theme="light">
-        <head>
-          <title>${title}</title>
-          ${styles}
-          <style>
-            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            body { background: #fff !important; color: #000 !important; }
-            .card { border: 1px solid #dee2e6 !important; margin-bottom: 1rem; }
-          </style>
-        </head>
-        <body class="p-4">
-          <h1 class="h3 mb-4 fw-bold">${title}</h1>
-          ${content.outerHTML}
-        </body>
-      </html>`
-
-    frame.onload = () => {
-      frame.contentWindow.onafterprint = () => frame.remove()
-      frame.contentWindow.focus()
-      frame.contentWindow.print()
-    }
-
-    document.body.appendChild(frame)
+  disconnect() {
+    this.#clear()
   }
 
-  #escape(text) {
-    const div = document.createElement("div")
-    div.textContent = text || ""
-    return div.innerHTML
+  print() {
+    this.#clear()
+
+    const content = this.sourceTarget.cloneNode(true)
+    content.querySelectorAll(this.ignoreValue.join(",")).forEach((el) => el.remove())
+
+    const title = document.createElement("h1")
+    title.className = "h3 mb-4 fw-bold"
+    title.textContent = this.titleValue
+
+    const sheet = document.createElement("div")
+    sheet.id = "print-sheet"
+    sheet.dataset.bsTheme = "light"
+    sheet.append(title, content)
+    this.printSheet = sheet
+
+    const style = document.createElement("style")
+    style.textContent = `
+      #print-sheet { display: none; }
+      @media print {
+        @page { margin: 1.5cm; }
+        body > *:not(#print-sheet) { display: none !important; }
+        html, body { height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
+        #print-sheet { display: block; background: #fff; color: #000; }
+        #print-sheet article { break-inside: avoid; }
+        #print-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      }`
+
+    this.printStyle = style
+
+    document.head.append(style)
+    document.body.append(sheet)
+    window.print()
+  }
+
+  #clear() {
+    this.printSheet?.remove()
+    this.printStyle?.remove()
   }
 }

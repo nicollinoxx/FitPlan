@@ -2,7 +2,7 @@
     <div class="col-md-25">
         <div class="shadow rounded border">
             <div class="bg-success p-2 text-dark rounded-top d-flex justify-content-between align-items-center">
-              <h2 class="h5 mb-0"><i class="bi bi-person-heart me-1"></i><%= t('healthy_metric.title') %></h2>
+              <h2 class="h5 mb-0"><%= icon "person-heart", class: "me-1" %><%= t('healthy_metric.title') %></h2>
             </div>
 
             <div class="p-3">
@@ -11,25 +11,25 @@
                   <tbody>
                     <tr>
                       <td class="text-muted small">
-                        <i class="bi bi-ruler me-1"></i><%= t("height") %>
+                        <%= icon "ruler", class: "me-1" %><%= t("height") %>
                       </td>
                       <td class="fw-bold text-info text-end"><%= healthy_metric&.height || "-" %></td>
                     </tr>
                     <tr>
                       <td class="text-muted small">
-                        <i class="bi bi-speedometer2 me-1"></i><%= t("weight") %>
+                        <%= icon "speedometer2", class: "me-1" %><%= t("weight") %>
                       </td>
                       <td class="fw-bold text-success text-end"><%= healthy_metric&.weight || "-" %></td>
                     </tr>
                     <tr>
                       <td class="text-muted small">
-                        <i class="bi bi-gender-ambiguous me-1"></i><%= t("gender") %>
+                        <%= icon "gender-ambiguous", class: "me-1" %><%= t("gender") %>
                       </td>
                       <td class="fw-bold text-primary text-end"><%= healthy_metric&.gender ? t(healthy_metric.gender) : "-" %></td>
                     </tr>
                     <tr>
                       <td class="text-muted small">
-                        <i class="bi bi-calculator me-1"></i><%= t("imc") %>
+                        <%= icon "calculator", class: "me-1" %><%= t("imc") %>
                       </td>
                       <td class="fw-bold text-warning text-end">
                         <% if healthy_metric&.imc %><%= healthy_metric.imc %><small class="text-success"> kg/m²</small><% else %>-<% end %>
@@ -37,7 +37,7 @@
                     </tr>
                     <tr>
                       <td class="text-muted small border-bottom-0">
-                        <i class="bi bi-fire me-1"></i><%= t("tmb") %>
+                        <%= icon "fire", class: "me-1" %><%= t("tmb") %>
                       </td>
                       <td class="fw-bold text-danger text-end border-bottom-0">
                         <% if healthy_metric&.tmb %><%= healthy_metric.tmb %><small class="text-muted"> kcal/dia</small><% else %>-<% end %>

@@ -1,20 +1,14 @@
-<% content_for(:title, t('.title')) %>
+<%= page_header t(".title"), back: sheets_path %>
 
-<h1 class="mb-3">
-  <%= link_to sheets_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
-
-<div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
+<div class="d-flex flex-column fp-page-fill">
   <%= render 'sheet', sheet: @sheet %>
 
   <ul class="list-inline small text-body-secondary mt-2 mb-3">
     <li class="list-inline-item me-3">
-      <i class="bi <%= @sheet.workout? ? 'bi-heart-pulse' : 'bi-egg-fried' %> text-<%= sheet_color(@sheet) %> me-1"></i><%= @sheet.workout? ? t('workout') : t('diet') %>
+      <%= icon_label sheet_icon(@sheet), sheet_type_label(@sheet), class: "text-#{sheet_color(@sheet)} me-1" %>
     </li>
     <li class="list-inline-item me-3"><%= sheet_origin(@sheet) %></li>
-    <li class="list-inline-item"><i class="bi bi-calendar3 me-1"></i><%= t('.created_on', date: l(@sheet.created_at.to_date)) %></li>
+    <li class="list-inline-item"><%= icon "calendar3", class: "me-1" %><%= t('.created_on', date: l(@sheet.created_at.to_date)) %></li>
   </ul>
 
   <div id="sheets" data-controller="bridge--menu">
@@ -27,5 +21,5 @@
     </div>
   </div>
 
-  <%= image_tag 'undraw/grading_papers.svg', alt: '', class: 'img-fluid mt-auto ms-auto' %>
+  <%= illustration "sheet" %>
 </div>

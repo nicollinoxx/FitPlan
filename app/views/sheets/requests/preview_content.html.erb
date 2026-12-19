@@ -1,17 +1,17 @@
-<% content_for(:title, @sheet.name) %>
+<%= page_header @sheet.name, back: :back %>
 
-<h1 class="mb-3">
-  <%= link_to :back, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= @sheet.name %>
-  <% end %>
-</h1>
+<p class="fp-sheet-meta mb-3">
+  <span><%= icon "eye" %><%= t('.preview') %></span>
+  <span><%= icon sheet_icon(@sheet), class: "text-#{sheet_color(@sheet)}" %><%= t(@sheet.sheet_type) %></span>
+  <span><%= icon "person" %><%= @sheet.user.name %></span>
+</p>
 
-<div class="d-flex flex-column" style="min-height: calc(100vh - 160px);">
+<div class="d-flex flex-column fp-page-fill">
   <% if @sheet.workout? %>
     <%= render 'sheets/requests/previews/workouts', workouts: @workouts %>
-    <%= image_tag 'undraw/working_out.svg', alt: '', class: 'img-fluid mt-auto ms-auto', style: 'width: 25rem;' %>
+    <%= illustration "workout" %>
   <% else %>
     <%= render 'sheets/requests/previews/diets', diets: @diets %>
-    <%= image_tag 'undraw/cooking.svg', alt: '', class: 'img-fluid mt-auto ms-auto', style: 'width: 25rem;' %>
+    <%= illustration "diet" %>
   <% end %>
 </div>

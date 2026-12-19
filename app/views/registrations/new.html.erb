@@ -1,79 +1,48 @@
-<% content_for(:title, t('.title')) %>
+<% content_for(:title, t(".title")) %>
 
 <div class="d-flex flex-column min-vh-100">
-  <h1 class="pb-2 pt-3 mt-md-5">
-    <%= link_to welcome_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-      <i class="bi bi-arrow-left-short"></i><%= t('back') %>
+  <p class="pt-4 mb-0">
+    <%= link_to welcome_path, class: "fp-back-link fw-semibold" do %>
+      <%= icon "chevron-left" %><%= t("back") %>
     <% end %>
-  </h1>
+  </p>
 
   <div class="d-flex align-items-center justify-content-center flex-grow-1">
     <div class="d-flex flex-column-reverse flex-md-row align-items-center gap-5 w-100">
-      <%= image_tag "undraw/mindfulness.svg", alt: "", class: "img-fluid" %>
+      <div class="d-none d-md-block flex-grow-1"><%= render "welcome/preview" %></div>
 
-      <div class="w-100 bg-body-tertiary border rounded p-4 shadow position-relative">
-        <div class="position-absolute top-0 end-0 m-2">
-          <%= render 'shared/language_dropdown' %>
-        </div>
+      <div class="fp-auth-card fp-surface rounded-4 p-4 p-md-5 position-relative">
+        <div class="position-absolute top-0 end-0 m-2"><%= render "shared/language_dropdown" %></div>
 
-        <h1 class="text-center fw-bold mb-3">
-          <%= image_tag 'logo.svg', alt: '', aria: { hidden: true }, class: 'img-fluid d-block mx-auto mb-1' %>
-          Fit<span class="text-success">Plan</span>
+        <h1 class="d-flex align-items-center gap-2 mb-4">
+          <%= image_tag "logo.svg", alt: "", aria: { hidden: true }, height: 32, width: 32 %>
+          <span class="fp-wordmark fs-2">FitPlan</span>
         </h1>
 
-        <%= form_with(url: sign_up_path) do |form| %>
-          <% if @user.errors.any? %>
-            <div class="alert alert-danger">
-              <p class="mb-2 fw-semibold"><%= pluralize(@user.errors.count, t('error')) %> <%= t('.error_message_form') %></p>
-              <ul class="mb-0">
-                <% @user.errors.each do |error| %>
-                  <li><%= error.full_message %></li>
-                <% end %>
-              </ul>
-            </div>
-          <% end %>
+        <%= form_with url: sign_up_path do |form| %>
+          <%= render "shared/form_errors", record: @user, message: t(".error_message_form") %>
 
           <div class="mb-3">
-            <%= form.label :name, t('.label.name'), class: 'form-label' %>
-            <%= form.text_field :name, value: @user.name, required: true, autofocus: true, class: 'form-control', placeholder: t('.placeholder.name') %>
+            <%= form.label :name, t(".label.name"), class: "form-label" %>
+            <%= form.text_field :name, value: @user.name, required: true, autofocus: true, class: "form-control", placeholder: t(".placeholder.name") %>
           </div>
 
           <div class="mb-3">
-            <%= form.label :email, class: 'form-label' %>
-            <%= form.email_field :email, value: @user.email, required: true, autocomplete: "email", class: 'form-control', placeholder: t('.placeholder.email') %>
+            <%= form.label :email, class: "form-label" %>
+            <%= form.email_field :email, value: @user.email, required: true, autocomplete: "email", class: "form-control", placeholder: t(".placeholder.email") %>
           </div>
 
-          <div class="mb-3">
-            <%= form.label :password, t('.label.password'), class: 'form-label' %>
-            <div class="position-relative" data-controller="password-visibility">
-              <%= form.password_field :password, required: true, autocomplete: "new-password", class: 'form-control pe-5', placeholder: "••••••••", data: { "password-visibility-target": "input" } %>
-
-              <button class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-2 text-body-secondary border-0" type="button" data-action="password-visibility#toggle" aria-label="<%= t('toggle_password_visibility') %>">
-                <i class="bi bi-eye" data-password-visibility-target="icon"></i>
-              </button>
-            </div>
-            <small class="text-muted"><%= t('minimum_characters') %></small>
-          </div>
-
-          <div class="mb-3">
-            <%= form.label :password_confirmation, t('.label.password_confirmation'), class: 'form-label' %>
-            <div class="position-relative" data-controller="password-visibility">
-              <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: 'form-control pe-5', placeholder: "••••••••", data: { "password-visibility-target": "input" } %>
-
-              <button class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-2 text-body-secondary border-0" type="button" data-action="password-visibility#toggle" aria-label="<%= t('toggle_password_visibility') %>">
-                <i class="bi bi-eye" data-password-visibility-target="icon"></i>
-              </button>
-            </div>
-          </div>
+          <%= render "shared/password_field", form:, field: :password, label: t(".label.password"), autocomplete: "new-password", hint: t("minimum_characters") %>
+          <%= render "shared/password_field", form:, field: :password_confirmation, label: t(".label.password_confirmation"), autocomplete: "new-password" %>
 
           <div class="mt-4">
-            <%= form.submit t(".submit"), class: 'btn btn-orange w-100' %>
+            <%= form.submit t(".submit"), class: "btn btn-success w-100" %>
           </div>
         <% end %>
 
-        <div class="mt-4">
-          <p class="mb-1"><%= t('.section_signin') %></p>
-          <%= link_to t('.signin'), sign_in_path, class: 'btn btn-success w-100' %>
+        <div class="mt-4 pt-3 border-top text-center">
+          <p class="mb-2 text-body-secondary small"><%= t(".section_signin") %></p>
+          <%= link_to t(".signin"), sign_in_path, class: "btn btn-outline-body w-100" %>
         </div>
       </div>
     </div>

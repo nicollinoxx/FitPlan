@@ -1,6 +1,6 @@
 <div class="dropdown">
   <button class="btn dropdown-toggle" type="button" id="languageButton" data-bs-toggle="dropdown">
-    <i class="bi bi-translate"></i>
+    <%= icon "translate" %>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
     <li><%= button_to t('languages.en'), set_locale_path('en'), method: :patch, class: 'dropdown-item' %></li>

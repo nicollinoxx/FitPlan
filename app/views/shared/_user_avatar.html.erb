@@ -1,0 +1,5 @@
+<% if user.avatar.attached? %>
+  <%= image_tag user.avatar, class: "fp-avatar #{local_assigns[:classes]}", alt: "" %>
+<% else %>
+  <span class="fp-avatar fp-avatar-placeholder fp-avatar-initial <%= local_assigns[:classes] %>" aria-hidden="true"><%= user.name.to_s.strip.first&.upcase || "?" %></span>
+<% end %>

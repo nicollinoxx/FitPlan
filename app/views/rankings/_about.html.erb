@@ -1,24 +1,10 @@
-<details class="mb-3">
-  <summary class="text-muted" style="cursor: pointer;"><%= t('rankings.description') %></summary>
+<details class="fp-surface fp-rank-about mb-3">
+  <summary><%= icon "info-circle" %><span><%= t('rankings.description') %></span><%= icon "chevron-down", class: "fp-rank-about-chevron" %></summary>
 
-  <div class="mt-2 p-3 bg-body-tertiary rounded small">
-    <p class="mb-2">
-      <i class="bi bi-graph-up-arrow text-success me-1"></i>
-      <strong><%= t('rankings.about.consistency') %></strong> <%= t('rankings.about.consistency_text') %>
-    </p>
-
-    <p class="mb-2">
-      <i class="bi bi-fire text-orange me-1"></i>
-      <strong><%= t('rankings.about.streak') %></strong> <%= t('rankings.about.streak_text') %>
-    </p>
-
-    <p class="mb-2">
-      <i class="bi bi-people text-success me-1"></i>
-      <strong><%= t('rankings.about.friends') %></strong> <%= t('rankings.about.friends_text') %>
-    </p>
-
-    <p class="mb-0 text-muted">
-      <i class="bi bi-info-circle me-1"></i><%= t('rankings.about.note') %>
-    </p>
-  </div>
+  <ul>
+    <li><%= icon "graph-up-arrow", class: "text-success" %><span><strong><%= t('rankings.about.consistency') %></strong> <%= t('rankings.about.consistency_text') %></span></li>
+    <li><%= icon "fire", class: "text-orange" %><span><strong><%= t('rankings.about.streak') %></strong> <%= t('rankings.about.streak_text') %></span></li>
+    <li><%= icon "people", class: "text-success" %><span><strong><%= t('rankings.about.friends') %></strong> <%= t('rankings.about.friends_text') %></span></li>
+    <li class="text-body-secondary"><%= icon "info-circle" %><span><%= t('rankings.about.note') %></span></li>
+  </ul>
 </details>

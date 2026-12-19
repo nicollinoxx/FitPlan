@@ -1,42 +1,31 @@
-<% content_for(:title, t('.title')) %>
+<% other = share_other_user(@share) %>
 
-<div class="d-flex align-items-center justify-content-between gap-2">
-  <h1>
-    <%= link_to sheets_shares_path(filter: params[:filter]), class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-      <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-    <% end %>
-  </h1>
-
-  <%= button_to sheets_share_path(@share, filter: params[:filter]), method: :delete, class: 'btn btn-danger',data: { turbo_confirm: t('.confirm_delete'), controller: "bridge--nav-button", bridge_title: "🗑️ #{t('destroy')}" } do %>
-    <span class="d-none d-sm-inline"><%= t('.delete') %></span>
+<%= page_header t(".title"), back: sheets_shares_path(filter: params[:filter]) do %>
+  <%= button_to sheets_share_path(@share, filter: params[:filter]), method: :delete, class: "btn btn-outline-danger", title: t(".delete"),
+        data: { turbo_confirm: t(".confirm_delete"), controller: "bridge--nav-button", bridge_title: "🗑️ #{t('destroy')}" } do %>
+    <%= icon_label "trash3", tag.span(t(".delete"), class: "d-none d-sm-inline ms-1") %>
   <% end %>
-</div>
+<% end %>
 
-<p class="text-muted small mb-3">
-  <i class="bi bi-info-circle me-1"></i><%= t('.auto_close_hint') %>
+<article class="fp-surface fp-person mb-3">
+  <%= render 'shared/user_avatar', user: other, classes: 'fp-avatar-lg' %>
+
+  <div class="flex-grow-1 min-w-0">
+    <h2 class="fp-person-name">
+      <%= link_to other.name, social_profile_path(other), class: 'stretched-link text-reset text-decoration-none' %>
+    </h2>
+    <p class="fp-sheet-meta"><span class="fp-sheet-meta-text">@<%= other.handle %></span></p>
+  </div>
+
+  <%= icon "chevron-right", class: "text-body-secondary flex-shrink-0" %>
+</article>
+
+<p class="d-flex gap-2 small text-body-secondary mb-3">
+  <%= icon "info-circle", class: "flex-shrink-0" %><span><%= t('.auto_close_hint') %></span>
 </p>
 
-<% other = share_other_user(@share) %>
-<div class="d-flex align-items-center gap-3 mt-2 mb-4">
-  <%= link_to social_profile_path(other), class: 'text-decoration-none text-body' do %>
-    <% if other.avatar.attached? %>
-      <%= image_tag other.avatar, class: "rounded-circle object-fit-cover flex-shrink-0", size: 48, alt: "" %>
-    <% else %>
-      <div class="rounded-circle bg-secondary-subtle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-        <i class="bi bi-person-fill text-secondary fs-4"></i>
-      </div>
-    <% end %>
-  <% end %>
-
-
-  <div class="flex-grow-1">
-    <h5 class="mb-0 fw-semibold"><%= other.name %></h5>
-    <small class="text-muted">@<%= other.handle %></small>
-  </div>
-</div>
-
-<div class="d-flex flex-column gap-2">
+<div class="row g-2 g-md-3">
   <% @share.sheet_requests.each do |request| %>
-    <%= render "sheets/requests/request", request: request %>
+    <div class="col-md-6 col-xxl-4"><%= render "sheets/requests/request", request: request %></div>
   <% end %>
 </div>

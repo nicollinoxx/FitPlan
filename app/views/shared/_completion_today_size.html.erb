@@ -1,5 +1,5 @@
 <% if @sheet.sheet_completions_today.any? %>
-  <span class="fw-bold alert alert-success d-inline-flex align-items-center mb-2 py-1" role="alert">
-    <i class="bi bi-trophy-fill me-1 text-warning"></i> <%= "#{t('completed')} #{@sheet.sheet_completions_today.size}x #{t('today')}" %>
-  </span>
+  <p class="fp-badge-done bg-completed-<%= sheet_color(@sheet) %> mb-3 py-1 px-3" role="status">
+    <%= icon "trophy-fill", class: "text-warning" %> <%= "#{t('completed')} #{@sheet.sheet_completions_today.size}x #{t('today')}" %>
+  </p>
 <% end %>

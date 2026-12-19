@@ -1,17 +1,12 @@
-<% content_for(:title, t('.title')) %>
-
-<h1><%= t('.title') %></h1>
-<%= render 'about' %>
+<%= page_header t(".title") %>
 
 <%= render 'tabs' %>
 <%= render 'summary' %>
+<%= render 'about' %>
 
-<div id="paginables" class="mb-3">
+<div id="paginables" class="d-flex flex-column gap-2 mb-3">
   <% if @page.empty? %>
-    <div class="text-center py-5 text-muted">
-      <i class="bi bi-trophy fs-1 d-block mb-3"></i>
-      <p class="mb-0"><%= t('.empty') %></p>
-    </div>
+    <%= empty_state "trophy", t(".empty") %>
   <% else %>
     <%= render partial: 'ranking', collection: @page.records, as: :ranking, locals: { offset: @offset } %>
     <%= render 'shared/paginables/next_page_container', src: global_rankings_path(page: @page.next_param, format: :turbo_stream) unless @page.last? %>

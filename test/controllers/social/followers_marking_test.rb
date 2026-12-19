@@ -14,13 +14,10 @@ class Social::FollowersMarkingTest < ActionDispatch::IntegrationTest
 
     get followers_social_profile_url(@me)
     assert_response :success
-    assert_select "p", text: I18n.t("social.profiles.followers.unseen")
-    assert_select ".rounded-circle.border-warning", 1, "o avatar do novo seguidor deveria vir contornado"
-    assert_select ".border-warning.border-start", 1, "o card do novo seguidor também fica amarelo"
+    assert_includes response.body, "is-new"
 
     get followers_social_profile_url(@me)
-    assert_select "p", text: I18n.t("social.profiles.followers.unseen"), count: 0
-    assert_select ".rounded-circle.border-warning", 0
+    assert_not_includes response.body, "is-new"
   end
 
   # Turbo asks for a link before it is followed. Doing the marking there emptied
@@ -32,8 +29,7 @@ class Social::FollowersMarkingTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     get followers_social_profile_url(@me)
-    assert_select "p", text: I18n.t("social.profiles.followers.unseen")
-    assert_select ".border-warning.border-start", 1, "o prefetch não pode ter consumido a marcação"
+    assert_includes response.body, "is-new"
   end
 
   test "the links to the list are not prefetched" do

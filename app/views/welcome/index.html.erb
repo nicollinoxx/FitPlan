@@ -1,60 +1,52 @@
 <% content_for(:title, t("welcome.title")) %>
 
-<div class="min-vh-100 d-flex align-items-center mt-4">
-  <div class="row align-items-center w-100 m-0">
+<div class="min-vh-100 d-flex flex-column py-4">
+  <div class="d-flex align-items-center justify-content-between">
+    <%= image_tag 'logo.svg', alt: '', aria: { hidden: true }, height: 32, width: 32 %>
 
-    <div class="col-12 col-lg-6 position-relative">
-      <h1 class="fw-bold display-4 mb-4 text-center">
-        <%= image_tag 'logo.svg', alt: '', aria: { hidden: true }, class: 'img-fluid d-block mx-auto mb-1' %>
-        Fit<span class="text-success">Plan</span>
-      </h1>
+    <%= render 'shared/language_dropdown' %>
+  </div>
 
-      <div class="position-absolute top-0 end-0 z-3">
-        <%= render 'shared/language_dropdown' %>
+  <div class="row align-items-center flex-grow-1 g-5 py-4">
+    <div class="col-12 col-lg-6">
+      <h1 class="fp-hero-title mb-3"><%= t("welcome.title") %></h1>
+
+      <p class="lead text-body-secondary mb-4 fp-measure"><%= t("welcome.subtitle_html") %></p>
+
+      <div class="d-flex flex-column flex-sm-row gap-2 mb-5 fp-measure">
+        <%= link_to t("welcome.sign_up"), sign_up_path, class: "btn btn-success btn-lg flex-fill" %>
+        <%= link_to t("welcome.sign_in"), sign_in_path, class: "btn btn-outline-body btn-lg flex-fill" %>
       </div>
 
-      <p class="lead text-muted text-start">
-        <%= t("welcome.subtitle_html") %>
-      </p>
+      <ul class="list-unstyled d-flex flex-column gap-3 mb-0 fp-measure">
+        <li class="d-flex align-items-center gap-3">
+          <span class="fp-icon-tile bg-completed-success text-success"><%= icon "heart-pulse" %></span>
+          <span>
+            <strong class="d-block"><%= t("welcome.cards.training.title") %></strong>
+            <span class="small text-body-secondary"><%= t("welcome.cards.training.text") %></span>
+          </span>
+        </li>
 
-      <div class="mb-5 mt-4">
-        <%= link_to t("welcome.sign_in"), sign_in_path, class: "btn btn-success w-100" %>
+        <li class="d-flex align-items-center gap-3">
+          <span class="fp-icon-tile bg-completed-orange text-orange"><%= icon "egg-fried" %></span>
+          <span>
+            <strong class="d-block"><%= t("welcome.cards.diet.title") %></strong>
+            <span class="small text-body-secondary"><%= t("welcome.cards.diet.text") %></span>
+          </span>
+        </li>
 
-        <div class="mt-3">
-          <p class="text-start small text-muted mb-1"><%= t("welcome.section_signup") %></p>
-          <%= link_to t("welcome.sign_up"), sign_up_path, class: "btn btn-orange w-100" %>
-        </div>
-      </div>
-
-      <div class="d-flex flex-column gap-4 text-start">
-        <div class="d-flex align-items-center gap-3 bg-body-tertiary py-2 px-3 rounded shadow-sm">
-          <i class="bi bi-lightning-charge-fill fs-3"></i>
-          <div>
-            <h6 class="text-success fw-semibold mb-2"><%= t("welcome.cards.training.title") %></h6>
-            <p class="small text-muted mb-0"><%= t("welcome.cards.training.text") %></p>
-          </div>
-        </div>
-
-        <div class="d-flex align-items-center gap-3 bg-body-tertiary py-2 px-3 rounded shadow-sm">
-          <i class="bi bi-suit-heart-fill fs-3"></i>
-          <div>
-            <h6 class="text-success fw-semibold mb-2"><%= t("welcome.cards.diet.title") %></h6>
-            <p class="small text-muted mb-0"><%= t("welcome.cards.diet.text") %></p>
-          </div>
-        </div>
-
-        <div class="d-flex align-items-center gap-3 bg-body-tertiary py-2 px-3 rounded shadow-sm">
-          <i class="bi bi-graph-up-arrow fs-3"></i>
-          <div>
-            <h6 class="text-success fw-semibold mb-2"><%= t("welcome.cards.progress.title") %></h6>
-            <p class="small text-muted mb-0"><%= t("welcome.cards.progress.text") %></p>
-          </div>
-        </div>
-      </div>
+        <li class="d-flex align-items-center gap-3">
+          <span class="fp-icon-tile bg-body-secondary"><%= icon "bar-chart" %></span>
+          <span>
+            <strong class="d-block"><%= t("welcome.cards.progress.title") %></strong>
+            <span class="small text-body-secondary"><%= t("welcome.cards.progress.text") %></span>
+          </span>
+        </li>
+      </ul>
     </div>
 
-    <div class="col-12 col-lg-6 text-center mt-4 mb-5">
-      <%= image_tag 'undraw/athletes_running.svg', alt: '', class: 'img-fluid' %>
+    <div class="col-12 col-lg-6">
+      <%= render 'preview' %>
     </div>
   </div>
 </div>

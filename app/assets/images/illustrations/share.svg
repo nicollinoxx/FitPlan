@@ -1,0 +1,16 @@
+<svg class="fp-illustration" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <circle class="fp-ill-green" cx="52" cy="176" r="30"/>
+  <circle class="fp-ill-on-green-soft" cx="52" cy="168" r="10"/>
+  <path class="fp-ill-on-green-soft" d="M34 192 Q36 180 52 180 Q68 180 70 192Z"/>
+  <circle class="fp-ill-orange" cx="268" cy="64" r="30"/>
+  <circle class="fp-ill-on-green-soft" cx="268" cy="56" r="10"/>
+  <path class="fp-ill-on-green-soft" d="M250 80 Q252 68 268 68 Q284 68 286 80Z"/>
+  <path class="fp-ill-dash" d="M84 168 C130 160 140 100 230 76"/>
+  <path class="fp-ill-arrow" d="M222 66l12 9-13 7"/>
+  <g transform="rotate(-8 160 122)">
+    <rect class="fp-ill-surface fp-ill-float" x="100" y="96" width="132" height="52" rx="14"/>
+    <rect class="fp-ill-green-soft" x="112" y="106" width="32" height="32" rx="9"/>
+    <rect class="fp-ill-ink" x="154" y="111" width="64" height="9" rx="4.5"/>
+    <rect class="fp-ill-muted" x="154" y="127" width="44" height="7" rx="3.5"/>
+  </g>
+</svg>

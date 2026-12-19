@@ -3,28 +3,36 @@
      data-recommendations--diff-charges-value="<%= t('workouts.form.options_charge').to_json %>"
      data-recommendations--diff-color-value="<%= sheet_color(sheet) %>">
 
-  <p class="text-muted" data-recommendations--diff-target="empty" hidden><%= t('.none') %></p>
-  <div class="row" data-recommendations--diff-target="list"></div>
+  <p class="fp-surface text-body-secondary text-center p-4" data-recommendations--diff-target="empty" hidden>
+    <%= icon "check2-circle", class: "d-block fs-2 mb-2 text-success" %><%= t('.none') %>
+  </p>
+  <div class="row g-3" data-recommendations--diff-target="list"></div>
 
   <template data-recommendations--diff-target="changeTemplate">
-    <div class="col-md-6 mb-3">
-      <div class="shadow-sm bg-body-tertiary rounded border h-100" data-field="card">
-        <div class="bg-<%= sheet_color(sheet) %> text-dark p-2 rounded-top">
-          <h4 class="h6 mb-0 text-truncate"><i class="bi bi-magic me-1"></i><span data-field="name"></span></h4>
-        </div>
+    <div class="col-md-6 col-xxl-4">
+      <article class="fp-surface h-100 d-flex flex-column" data-field="card">
+        <header class="fp-item-header">
+          <h4 class="h2 d-flex align-items-center gap-2">
+            <%= icon "magic", class: "text-#{sheet_color(sheet)}" %>
+            <span class="text-truncate" data-field="name"></span>
+          </h4>
+        </header>
 
-        <div class="p-3">
-          <ul class="list-unstyled mb-2" data-field="fields"></ul>
-          <p class="small text-body-secondary mb-0"><i class="bi bi-lightbulb me-1"></i><span data-field="reason"></span></p>
-        </div>
-      </div>
+        <ul class="fp-rec-diff" data-field="fields"></ul>
+
+        <p class="fp-rec-reason mt-auto"><%= icon "lightbulb" %><span data-field="reason"></span></p>
+      </article>
     </div>
   </template>
 
   <template data-recommendations--diff-target="fieldTemplate">
-    <li class="mb-1">
-      <span class="small text-body-secondary" data-field="label"></span>
-      <div><del class="text-danger" data-field="before"></del> <i class="bi bi-arrow-right mx-1"></i> <strong data-field="after"></strong></div>
+    <li>
+      <span class="fp-label" data-field="label"></span>
+      <span class="fp-rec-diff-values">
+        <del data-field="before"></del>
+        <%= icon "arrow-right" %>
+        <strong data-field="after"></strong>
+      </span>
     </li>
   </template>
 </div>

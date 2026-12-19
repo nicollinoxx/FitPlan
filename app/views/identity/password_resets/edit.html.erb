@@ -1,10 +1,4 @@
-<% content_for(:title, t('.title')) %>
-
-<h1 class="my-3">
-  <%= link_to sign_in_path, class: 'd-flex align-items-center gap-2 text-decoration-none text-body' do %>
-    <i class="bi bi-arrow-left-short"></i><%= t('.title') %>
-  <% end %>
-</h1>
+<%= page_header t(".title"), back: sign_in_path %>
 
 <%= form_with(url: identity_password_reset_path, method: :patch, class: "mt-4") do |form| %>
   <% if @user.errors.any? %>
